@@ -25,6 +25,33 @@ public static class RecognitionText
         return string.IsNullOrWhiteSpace(culture) ? string.Empty : culture.Trim().ToLowerInvariant();
     }
 
+    /// <summary>
+    /// Comparison key for matching recognizer output against configured phrases.
+    /// Some recognizers emit spaces between Japanese characters ("ハ ロ ー ド ッ ト"),
+    /// so whitespace is ignored when the text contains CJK characters. Latin phrases
+    /// keep their word boundaries ("hey dot" != "heydot").
+    /// </summary>
+    public static string ComparisonKey(string? text)
+    {
+        var normalized = Normalize(text);
+        if (!normalized.Any(IsCjk))
+        {
+            return normalized;
+        }
+
+        return normalized.Replace(" ", string.Empty, StringComparison.Ordinal);
+    }
+
+    private static bool IsCjk(char c)
+    {
+        return c is >= '\u3000' and <= '\u303F'
+            or >= '\u3040' and <= '\u30FF'
+            or >= '\u3400' and <= '\u4DBF'
+            or >= '\u4E00' and <= '\u9FFF'
+            or >= '\uF900' and <= '\uFAFF'
+            or >= '\uFF66' and <= '\uFF9F';
+    }
+
     public static string PhraseKey(string? culture, string? text)
     {
         return NormalizeCulture(culture) + "|" + Normalize(text);

@@ -1,0 +1,13 @@
+# Local Gradle/SDK state
+.gradle/
+.inspect/
+.kotlin/
+local.properties
+
+# Build outputs
+app/build/
+build/
+
+# Downloaded native runtime and model assets (fetched by Gradle tasks)
+app/libs/*.aar
+app/src/main/assets/models/

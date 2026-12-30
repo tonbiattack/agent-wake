@@ -43,7 +43,7 @@ public sealed class WakeRouter
             foreach (var phrase in route.Phrases)
             {
                 var culture = RecognitionText.PhraseCulture(phrase, route);
-                AddEntry(route, culture, RecognitionText.Normalize(phrase.Text));
+                AddEntry(route, culture, RecognitionText.ComparisonKey(phrase.Text));
             }
         }
     }
@@ -72,7 +72,7 @@ public sealed class WakeRouter
                 continue;
             }
 
-            var normalizedText = RecognitionText.Normalize(match.Text);
+            var normalizedText = RecognitionText.ComparisonKey(match.Text);
             if (normalizedText.Length == 0
                 || !_entriesByText.TryGetValue(normalizedText, out var entries))
             {
@@ -114,7 +114,7 @@ public sealed class WakeRouter
             .ToList();
         var best = ordered[0];
         var bestMatch = matches.FirstOrDefault(match =>
-            RecognitionText.Normalize(match.Text) == best.Value.Entry.NormalizedText);
+            RecognitionText.ComparisonKey(match.Text) == best.Value.Entry.NormalizedText);
         var bestText = bestMatch?.Text;
         var bestCulture = bestMatch?.Culture;
 

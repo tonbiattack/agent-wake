@@ -2,7 +2,7 @@
 
 Wake your AI agents with your voice — a local-first, configurable wake-word launcher for Windows and Android.
 
-> **Status: Windows P0 feasibility complete (conditional Go). No executable release yet.** Unofficial project; not affiliated with OpenAI or Meta. The P0 results use synthesized speech; real-microphone accuracy and latency are still unverified.
+> **Status: experimental Windows implementation and Android emulator prototype. No signed release yet.** Unofficial project; not affiliated with OpenAI or Meta. The Windows results use synthesized speech; real-microphone accuracy and latency and Android physical-device behavior remain unverified.
 
 ## Concept
 
@@ -23,17 +23,39 @@ Say a configured phrase, launch the matching agent, then start voice input where
 ## P0 findings (Windows 11)
 
 - **Wake detection:** Windows Speech Recognizer 8.0 (ja-JP) with a closed phrase grammar was the strongest tested candidate. On 54 synthesized clips, it recognized 18/20 "ハロードット" and 20/20 "ハローミューズ" at confidence threshold 0, with 0/14 false wakes. Raising the threshold improved noise rejection at the cost of recall.
-- **Latency (synthetic stream):** Streaming the 40 Japanese target clips through the same recognizer at real-time pace gave 38/40 correct and a p95 of 648 ms from phrase end to recognition event. The stream appended 1.0 s of trailing silence, and all 38 recognition events fired before the stream ended. This includes the recognizer's end-of-phrase detection and is not live-microphone or end-to-end route latency; those remain for issue #2.
+- **Latency (synthetic stream):** Streaming the 40 Japanese target clips through the same recognizer at real-time pace gave 38/40 correct and a p95 of 648 ms from phrase end to recognition event. The stream appended 1.0 s of trailing silence, and all 38 recognition events fired before the stream ended. This includes the recognizer's end-of-phrase detection and is not live-microphone or end-to-end route latency; those remain unverified.
 - **Dots (desktop):** The installed ChatGPT desktop app exposes its Dots screen through UI Automation. Selecting a dot and starting a call or dictation was demonstrated; a cold-start launch-to-voice end-to-end run was not.
 - **Muse (desktop):** Its WebView2 content is not exposed to UI Automation. P0 supports launch only; voice start remains manual.
-- **Decision:** Conditional Go for the Windows MVP, gated by issue #2 (live detection) and issue #3 (Dots end-to-end adapter). Muse stays launch-only.
+- **Decision:** Conditional Go for the Windows MVP was the P0 conclusion. Implementation followed in issues #2–#4. Live-microphone verification and Dots cold-start launch-to-voice remain open; Muse stays launch-only.
 
 Full evidence: [P0 feasibility report](docs/research/p0-feasibility.md) · [ADR-0001](docs/adr/0001-windows-wake-and-agent-adapters.md) · [compatibility table](docs/compatibility.md) · [reproduction scripts](experiments/windows-wake-probe/README.md).
 
+## Implementation
+
+### Windows
+
+- C# / .NET 10 Windows Desktop tray app and CLI.
+- Windows Speech Recognizer closed grammar plus NAudio microphone capture and energy VAD.
+- JSON settings, configurable phrases and targets, Dots UI Automation voice start, Muse launch-only, opt-in logon autostart.
+- 34/34 unit tests pass. Real-microphone and cold-start end-to-end verification is still pending.
+
+See [Windows setup and usage](docs/windows.md).
+
+### Android
+
+- Kotlin foreground service with AudioRecord, energy VAD, and Whisper tiny multilingual via sherpa-onnx.
+- Local-only recognition, launch-only target adapters, notification fallback, and explicit stop.
+- 9/9 unit tests pass. Emulator WAV tests recognize the two Japanese phrases and reject the tested negative clips.
+- Physical Pixel, live microphone, battery, lock-screen, and real Dots/Muse apps are unverified.
+
+See [Android prototype](android/README.md) and [ADR-0002](docs/adr/0002-android-wake-engine.md).
+
+Verification details: [docs/verification.md](docs/verification.md). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Release preparation and remaining gates: [docs/release.md](docs/release.md).
+
 ## Roadmap
 
-- Windows 11 first: live wake-word validation, multi-agent routing, application launch, and verified voice-input integration.
-- Android next: microphone foreground service, device compatibility, battery usage and background launch restrictions.
+- Windows: complete real-microphone validation, Dots cold-start verification, and release preparation.
+- Android: validate on a physical Pixel, measure battery and background restrictions, and implement verified target-app launch paths.
 - Launch-only fallback when voice startup is unavailable. Dots-specific support and locked-screen behavior are not guaranteed.
 
 ## Development
@@ -42,13 +64,13 @@ Full Japanese specification: [docs/spec.md](docs/spec.md).
 
 | Order | Issue |
 |---|---|
-| 1 — start here | [#1](../../issues/1) Feasibility: Japanese wake words and agent integrations |
-| 2 | [#2](../../issues/2) Windows detection and routing |
-| 3 | [#3](../../issues/3) Windows launch and voice adapters |
-| 4 | [#4](../../issues/4) Windows tray and settings |
-| 5 — independent research | [#5](../../issues/5) Android feasibility |
-| 6 — after #5 | [#6](../../issues/6) Android MVP |
-| 7 — after Windows implementation | [#7](../../issues/7) Windows verification and release preparation |
+| 1 — start here | [#1](https://github.com/tonbiattack/agent-wake/issues/1) Feasibility: Japanese wake words and agent integrations |
+| 2 | [#2](https://github.com/tonbiattack/agent-wake/issues/2) Windows detection and routing |
+| 3 | [#3](https://github.com/tonbiattack/agent-wake/issues/3) Windows launch and voice adapters |
+| 4 | [#4](https://github.com/tonbiattack/agent-wake/issues/4) Windows tray and settings |
+| 5 — independent research | [#5](https://github.com/tonbiattack/agent-wake/issues/5) Android feasibility |
+| 6 — after #5 | [#6](https://github.com/tonbiattack/agent-wake/issues/6) Android MVP |
+| 7 — after Windows implementation | [#7](https://github.com/tonbiattack/agent-wake/issues/7) Windows verification and release preparation |
 
 ## Privacy
 
@@ -56,4 +78,5 @@ Local detection, explicit microphone controls, no unattended message submission,
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Third-party software and model licenses are listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

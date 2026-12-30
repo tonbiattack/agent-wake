@@ -48,6 +48,26 @@ public class WakeRouterTests
     }
 
     [Fact]
+    public void MatchesSpacedJapaneseOutput()
+    {
+        var router = new WakeRouter(Routes());
+        var resolution = router.Resolve(
+            [new PhraseMatch("ハ ロ ー ド ッ ト", "ja-JP", 0.9)],
+            0,
+            0.1);
+
+        Assert.Equal("dots", resolution.Route?.Id);
+    }
+
+    [Fact]
+    public void LatinPhrasesKeepWordBoundaries()
+    {
+        Assert.Equal("hey dot", RecognitionText.ComparisonKey(" Hey   Dot "));
+        Assert.NotEqual(RecognitionText.ComparisonKey("heydot"), RecognitionText.ComparisonKey("hey dot"));
+        Assert.Equal("ハロードット", RecognitionText.ComparisonKey("ハ ロ ー ド ッ ト"));
+    }
+
+    [Fact]
     public void LowScoreIsIgnored()
     {
         var router = new WakeRouter(Routes());

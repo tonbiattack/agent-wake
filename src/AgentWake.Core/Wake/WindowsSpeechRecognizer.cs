@@ -60,7 +60,7 @@ public sealed class WindowsSpeechRecognizer : ISpeechRecognizer
 
             try
             {
-                var engine = new SpeechRecognitionEngine(info);
+                var engine = new SpeechRecognitionEngine(info.Culture);
                 var choices = new Choices(phrases.ToArray());
                 var grammarBuilder = new GrammarBuilder(choices) { Culture = info.Culture };
                 var grammar = new Grammar(grammarBuilder)

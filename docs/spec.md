@@ -1,10 +1,11 @@
-# agent-wake — 製品・技術仕様 v0.2 (Draft)
+# agent-wake — 製品・技術仕様 v0.3 (Draft)
 
-> 2026-12-30: P0 調査（Issue #1）の結果を反映。評価は合成音声によるものが中心で、
-> 実マイクの精度・遅延は Issue #2 で検証する（非マイクの実時間ストリームでは
-> p95 0.648 秒を記録）。詳細は
+> 2026-12-31: Windows 実装と Android エミュレータ用プロトタイプを反映。Windows の実マイク・
+> Android の物理端末での検証は未完了であり、成功したとは扱わない。検証済みの範囲は
+> [検証記録](verification.md) にまとめる。
+> P0 調査（Issue #1）の結果は
 > [P0 実現性調査](research/p0-feasibility.md) と
-> [ADR-0001](adr/0001-windows-wake-and-agent-adapters.md)。
+> [ADR-0001](adr/0001-windows-wake-and-agent-adapters.md) を参照。
 
 ## 1. 目的
 
@@ -57,43 +58,69 @@ flowchart TD
 - フレーズを言い終わった後の発話を取りこぼさないよう、準備完了を明示する。常時録音バッファの保存は行わない。
 - ユーザーの操作より優先して勝手に認証・送信しない。ログインが必要なら案内して停止する。
 
-## 5. 設定例
+## 5. 設定
 
-以下は提案する YAML の例（実装前）。アプリ ID・ヘルスチェック・実行方法は実機調査で確定する。
+設定は JSON（`config.json`、version 1）として保存する。以下は代表的な項目を示す例であり、
+Windows と Android で対象アプリの値と既定値は異なる。とくに Android の対象アプリは
+AUMID ではなくパッケージ名／Intent で扱い、`voice.mode` の既定は `launch_only` である。
 
-```yaml
-version: 1
-listening:
-  enabled: true
-  device: default
-  cooldown_ms: 3000
-  feedback_sound: true
-routes:
-  - id: dots
-    phrases: ["ハロードット", "Hey Dot"]
-    target:
-      type: app
-      # Windows: ChatGPT desktop のパッケージアプリ ID。環境ごとに導入済みアプリから解決する。
-      value: OpenAI.Codex_2p2nqsd0c76g0!App
-    voice:
-      # auto は検証済みの音声入力（ディクテーション）を優先し、なければ launch_only。
-      # 通話は conversation を明示した場合だけ開始する。
-      mode: auto
-  - id: muse
-    phrases: ["ハローミューズ", "Hey Muse"]
-    target:
-      type: app
-      # Windows: Muse アプリ。P0 時点では音声開始を自動化しない。
-      value: Facebook.Muse_8xx8rvfyw5nnt!App
-    voice:
-      mode: launch_only
+```json
+{
+  "version": 1,
+  "listening": {
+    "enabled": true,
+    "device": "default",
+    "cooldownMs": 3000,
+    "confidenceThreshold": 0.65,
+    "ambiguityMargin": 0.1,
+    "feedbackSound": true
+  },
+  "microphone": {
+    "frameMs": 20,
+    "rmsThreshold": 0.01,
+    "speechStartFrames": 3,
+    "silenceMs": 300,
+    "preRollMs": 200,
+    "minSpeechMs": 200,
+    "maxSpeechMs": 8000,
+    "trailingSilenceMs": 300,
+    "releaseDelayMs": 250
+  },
+  "routes": [
+    {
+      "id": "dots",
+      "culture": "ja-JP",
+      "phrases": [
+        { "text": "ハロードット", "culture": "ja-JP" },
+        { "text": "Hey Dot", "culture": "en-US" }
+      ],
+      "target": {
+        "type": "app",
+        "value": "OpenAI.Codex_2p2nqsd0c76g0!App"
+      },
+      "voice": { "mode": "auto" }
+    }
+  ],
+  "behavior": {
+    "startListeningOnStartup": true,
+    "launchTimeoutSeconds": 15,
+    "dotTimeoutSeconds": 10,
+    "dotPollMilliseconds": 250
+  }
+}
 ```
 
-- target: url / app（登録済み実行ファイル・アプリ識別子）。任意のシェル文字列実行は初期対象外。
-  アプリ識別子は環境から解決し、見つからない場合は UI に理由を出す。
-- voice.mode: auto / dictation / conversation / launch_only。auto は検証済みアダプタのみを使用し、
-  なければ launch_only に降格。実行前後の状態確認が必須。
-- フレーズの重複、無効な URL、未登録の実行先・モデルなどは保存時に検証する。しきい値は認識エンジンごとに設定する。
+- `listening.confidenceThreshold` の既定は Windows の WSR で 0、Android の Whisper で 0.65。
+  エンジンごとに意味が異なるため、同じ値が同じ精度を意味するわけではない。
+- target: url / app。Windows の app は登録済み AUMID または実行ファイル、Android は
+  パッケージ名または URL。任意のシェル文字列実行は対象外。
+- `voice.mode`: auto / dictation / conversation / launch_only。auto は検証済みアダプタのみを
+  使用し、なければ launch_only に降格する。Windows の Dots では `dictation` / `conversation`
+  を実装済みだが、Android は launch_only のみ。
+- フレーズの重複、無効な URL、未登録の実行先などは保存時に検証する。設定値の範囲は
+  Windows の `ConfigValidator` と Android の `Config.kt` で制限する。
+- 既定の設定ファイルは Windows が `%LOCALAPPDATA%\agent-wake\config.json`、Android が
+  アプリの `files/config.json`。
 
 ## 6. 音声検出・アーキテクチャ
 
@@ -115,16 +142,16 @@ MicrophoneSource -> WakeDetector -> RouteResolver -> LaunchAdapter
 | StateMachine | listening / launching / dictating / paused / error、マイクの引き渡し |
 | Settings/UI | フレーズ・起動先・マイク・感度設定、稼働状態、停止 |
 
-### エンジン選定（P0 の結果）
+### エンジン選定（P0 の結果と実装）
 
-P0 では、Windows 11 実機で合成音声 54 本（対象 40、否定 14）を使い、次の 3 案を比較した。
+P0 では、Windows 11 実機で合成音声 54 本（対象 40、否定 14）を使い、次の候補を比較した。
 詳細な数値・ライセンス・再現方法は [P0 実現性調査](research/p0-feasibility.md) にある。
 
 - **採用: Windows Speech Recognizer（WSR）のクローズド文法**。Windows の `ja-JP` 音声認識
   コンポーネントを `System.Speech.Recognition.SpeechRecognitionEngine` から使う。対象 2 語だけの
   文法では、信頼度しきい値 0 のとき「ハロードット」18/20、「ハローミューズ」20/20、否定音声の
-  誤起動 0/14 だった。しきい値を上げると想起率が下がるため、既定しきい値・実マイク精度・
-  生活音の誤起動・実マイクの p95 は Issue #2 で決める。P0 の非マイク実時間ストリームでは
+  誤起動 0/14 だった。しきい値を上げると想起率が下がるため、実装の既定値は 0 だが、実マイク精度・
+  生活音の誤起動・実マイクの p95 は未検証のまま残る。P0 の非マイク実時間ストリームでは
   38/40 正解、p95 0.648 秒だった。音声認識モデルは同梱せず、OS の言語
   コンポーネントを利用する。
 - **保留: sherpa-onnx の VAD + 短文 ASR / KWS**。日本語の既定 KWS モデルはなく、
@@ -137,29 +164,36 @@ P0 では、Windows 11 実機で合成音声 54 本（対象 40、否定 14）�
   確認と実機評価がまだである。WSR が実マイクで目標を満たさない場合の次候補とする。
 - **不採用（現時点）: openWakeWord**。既存の学習済みモデルは英語中心で、日本語の任意
   フレーズには学習が必要になる。MVP の前提にはしない。
-- 日本語 KWS が十分でない場合は VAD + ローカル短文 ASR と文字列照合を比較する。
-  Whisper 等を常時回し続ける設計は、負荷を測定するまでは採用しない。
+- **Android の実装: Whisper tiny multilingual + sherpa-onnx**。Kotlin / AudioRecord の
+  16 kHz モノラル入力とエネルギー VAD で発話を切り出し、Whisper を CPU 2 スレッドで
+  デコードする。正規化とレーベンシュタイン類似度でフレーズを照合し、既定の類似度の
+  しきい値は 0.65。ReazonSpeech ja、Vosk、Moonshine Tiny JA、日本語 KWS との比較と
+  ライセンス判断は [ADR-0002](adr/0002-android-wake-engine.md) に記録した。実機の
+  マイク・電池・画面 OFF は未検証。
 - コードと同梱モデルのライセンスを別々に確認し、無料・オフライン動作・再配布可能性を重視する。
   モデルの学習・配布を MVP の前提にしない。P0 ではモデルの重みをリポジトリに含めていない。
+  現在は Android のビルド時に Whisper モデルを取得し、APK に同梱する。
 
 Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/0001-windows-wake-and-agent-adapters.md)）。
 `System.Speech` と UI Automation を同じプロセスから扱えるためで、P0 の PowerShell スクリプトは
-評価用であり製品実装ではない。配布は win-x64 の自己完結パッケージを基本とし、UI フレームワーク
-と署名は後続で決める。Android は Kotlin / AudioRecord と対応するネイティブ推論ランタイムを候補とする。
-プラットフォーム共通の設定形式・状態契約を優先し、同一実装言語は必須にしない。
+評価用であり製品実装ではない。Windows の実装は `src/AgentWake.*` にあり、UI は WinForms の
+トレイアプリ、検証用 CLI、Core ライブラリに分かれる。配布は win-x64 の自己完結パッケージを
+基本とし、コード署名は未実施。Android は Kotlin / AudioRecord と sherpa-onnx のネイティブ
+推論ランタイムを使い、実装は `android/` にある。プラットフォーム共通の設定形式・状態契約を
+優先し、同一実装言語は必須にしない。
 
 ## 7. 対象サービス統合
 
 - Dots: Windows は ChatGPT desktop（パッケージアプリ）を起動し、UI Automation でサイドバーの
-  dot を選んで Dots 画面の「音声入力」または「通話を開始」を操作する。P0 では既存ウィンドウで
-  音声入力を開始できることを確認したが、冷起動から音声開始までの通し操作は Issue #3 で検証する。
-  公式ディープリンク `codex://dots` は既存ウィンドウを Dots に遷移させなかったため、依存しない。
-  Web 版 `https://chatgpt.com/dots` は未検証で、起動用のフォールバックとして扱う。Android は
-  ChatGPT アプリ内の Dots 画面への遷移可否を調査（モバイル Web は前提にしない）。
-- Muse: Windows は Muse アプリを起動するが、P0 では音声開始を自動化しない（launch-only）。
-  WebView2 の画面が UI Automation に露出せず、初回の音声利用同意も必要だった。Android は
-  Muse アプリ。公式 API・UIA・同意済みの自動化経路が確認できた場合に限り、別 ADR で音声開始を
-  追加する。`https://muse.ai/` は Web 版の起動先候補だが、音声機能は未検証。
+  dot を選んで Dots 画面の「音声入力」または「通話を開始」を操作する。実装は `TargetActivator` にあり、
+  合成 WAV の CLI で既存ウィンドウの音声入力開始を確認した。冷起動から音声開始までの通し操作は
+  未検証である。公式ディープリンク `codex://dots` は既存ウィンドウを Dots に遷移させなかったため、
+  依存しない。Web 版 `https://chatgpt.com/dots` は未検証で、起動用のフォールバックとして扱う。
+  Android は起動のみで、Dots 画面への遷移と音声開始は未実装・未検証（エミュレータにアプリが無い）。
+- Muse: Windows はアプリを起動・フォーカスするが、音声開始は自動化しない（launch-only）。
+  WebView2 の画面が UI Automation に露出せず、初回の音声利用同意も必要だった。Android も
+  同様に launch-only。公式 API・UIA・同意済みの自動化経路が確認できた場合に限り、別 ADR で
+  音声開始を追加する。`https://muse.ai/` は Web 版の起動先候補だが、音声機能は未検証。
 - 起動方式の優先順は公式 URL / Deep Link / ショートカット、OS 標準のアプリ起動、
   ユーザーが有効にした画面操作の順。画面操作は対象ウィンドウとコントロールが確認できる
   場合のみ。座標固定や非公開 API に依存しない。P0 では Dots の Web 音声操作が未検証のため、
@@ -179,9 +213,14 @@ Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/00
 
 ### Android
 - ユーザーが画面上で開始したマイク用フォアグラウンドサービスと永続通知を基本案とする。マイク権限・サービス種別・背景からの Activity 起動制限を確認する。
+- 現行実装は Kotlin / AudioRecord、エネルギー VAD、Whisper tiny multilingual（sherpa-onnx）、
+  ローカル推論、launch-only の対象アプリ起動、通知フォールバックを持つ。フォアグラウンド
+  サービス、開始・停止、マイク使用中の通知はエミュレータで確認した。
+- エミュレータでは Dots / Muse を導入していないため、対象アプリの起動と音声開始は未検証。
 - 起動が OS から制限される状況では通知からの遷移にフォールバックし、ロック解除を要求する場合はユーザーが行う。
 - Android バージョン、端末、省電力設定、通話・画面 OFF 時の挙動を比較する。
 - Pixel 系の実機で動作検証後に対応 OS バージョン・電池消費・配布方式を決定する。
+  物理端末は今回の環境に無く、この検証は未実施である。
 
 ## 9. プライバシー / セキュリティ
 
@@ -196,8 +235,13 @@ Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/00
 > P0（2026-12-30）では、合成音声条件で WSR が「ハロードット」18/20・
 > 「ハローミューズ」20/20（信頼度しきい値 0、否定 0/14）を記録した。これは実マイク
 > 条件の合格ではない。非マイクの実時間ストリームでは 38/40 正解・p95 0.648 秒
-> だったが、実マイク・生活音・実マイクでの p95 は Issue #2、Dots の通し操作は
-> Issue #3 で検証する。
+> だった。
+>
+> 2026-12-31 の実装時点では Windows 34/34・Android 9/9 のユニットテストが成功し、
+> Windows の合成 WAV CLI で Dots の音声入力開始、Muse の起動を確認した。Android は
+> エミュレータの WAV デバッグで日本語 2 フレーズを認識し、否定 WAV を拒否した。
+> **実マイク、生活音、実マイクの p95、Dots の冷起動、Android の物理端末・実アプリでの
+> 動作は未検証**であり、以下の完了条件を満たしたとはまだ言えない。
 
 - Windows 11 実機で異なる 2 フレーズを認識し、Dots / Muse の正しい画面を開く。
 - 片方ずつ静かな環境で 20 回呼びかけ、各 18 回以上正しく検出、相互誤起動 0 回を目標とする。生活音・無関係な会話を含む 1 時間の誤検出件数も記録する。
@@ -217,9 +261,14 @@ Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/00
 
 ## 12. 参考
 
+- [検証記録（実装後に確認した範囲）](verification.md)
+- [Windows 版のビルドと使い方](windows.md)
+- [Android プロトタイプ](../android/README.md)
+- [ADR-0002: Android のローカルウェイク検出方式](adr/0002-android-wake-engine.md)
 - [P0 実現性調査（Issue #1 の結果と再現方法）](research/p0-feasibility.md)
 - [ADR-0001: Windows のウェイク検出方式と Dots / Muse アダプタ](adr/0001-windows-wake-and-agent-adapters.md)
 - [Dots / Muse 互換表](compatibility.md)
+- [第三者ソフトウェアとモデル](../THIRD_PARTY_NOTICES.md)
 - [Windows Speech Recognizer (System.Speech)](https://learn.microsoft.com/dotnet/api/system.speech.recognition.speechrecognitionengine)
 - [OpenAI — Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 - [Meta — Muse](https://ai.meta.com/muse/)
