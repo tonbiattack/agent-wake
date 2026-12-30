@@ -1,0 +1,156 @@
+{
+  "environment": {
+    "engine": "Windows Speech Recognizer 8.0 (ja-JP) via System.Speech.Recognition.SpeechRecognitionEngine",
+    "grammar": "closed two-phrase grammar: ハロードット / ハローミューズ",
+    "input": "SAPI TTS WAV files, 16 kHz mono; no microphone; non-real-time batch run",
+    "recognizer_id": "MS-1041-80-DESK",
+    "recognizer_version": "Windows 11",
+    "recognizer_culture": "ja-JP",
+    "grammar_load_seconds": 0.029,
+    "latency_note": "Recognize() on a WAV processes faster than real time. elapsed_sec is not phrase-end-to-route latency."
+  },
+  "resources": {
+    "rss_before_mb": 102.9,
+    "rss_after_load_mb": 102.9,
+    "rss_end_mb": 102.9,
+    "wall_seconds": 0.231,
+    "cpu_seconds": 0.312,
+    "cpu_percent_over_wall": 135.2,
+    "recognition_time_sec_sum": 0.179
+  },
+  "thresholds": {
+    "0": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 18,
+          "accepted_wrong_target": 0,
+          "rejected": 2
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 20,
+          "accepted_wrong_target": 0,
+          "rejected": 0
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    },
+    "0.5": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 15,
+          "accepted_wrong_target": 0,
+          "rejected": 5
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 20,
+          "accepted_wrong_target": 0,
+          "rejected": 0
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    },
+    "0.7": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 15,
+          "accepted_wrong_target": 0,
+          "rejected": 5
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 19,
+          "accepted_wrong_target": 0,
+          "rejected": 1
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    },
+    "0.8": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 15,
+          "accepted_wrong_target": 0,
+          "rejected": 5
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 19,
+          "accepted_wrong_target": 0,
+          "rejected": 1
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    },
+    "0.85": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 15,
+          "accepted_wrong_target": 0,
+          "rejected": 5
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 19,
+          "accepted_wrong_target": 0,
+          "rejected": 1
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    },
+    "0.9": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 14,
+          "accepted_wrong_target": 0,
+          "rejected": 6
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 17,
+          "accepted_wrong_target": 0,
+          "rejected": 3
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    },
+    "0.95": {
+      "per_target": {
+        "ja_dot": {
+          "trials": 20,
+          "accepted_correct": 12,
+          "accepted_wrong_target": 0,
+          "rejected": 8
+        },
+        "ja_muse": {
+          "trials": 20,
+          "accepted_correct": 13,
+          "accepted_wrong_target": 0,
+          "rejected": 7
+        }
+      },
+      "negatives": 14,
+      "false_wake_clips": 0,
+      "false_wake_ids": []
+    }
+  }
+}

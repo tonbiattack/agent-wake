@@ -1,0 +1,47 @@
+﻿clip_id,kind,lang,voice,rate,volume,text,expected_target,transcript,matched_targets,outcome,decode_seconds
+en_dot,target,en,Microsoft Zira Desktop,-4,85,Hey Dot,dot,Hey dot,dot,correct,0.0277
+en_dot,target,en,Microsoft Zira Desktop,-4,100,Hey Dot,dot,Hey dot,dot,correct,0.01603
+en_dot,target,en,Microsoft Zira Desktop,-3,85,Hey Dot,dot,Hey dot,dot,correct,0.01389
+en_dot,target,en,Microsoft Zira Desktop,-3,100,Hey Dot,dot,Hey dot,dot,correct,0.01248
+en_dot,target,en,Microsoft Zira Desktop,-2,85,Hey Dot,dot,Hey dot,dot,correct,0.01458
+en_dot,target,en,Microsoft Zira Desktop,-2,100,Hey Dot,dot,Hey dot,dot,correct,0.01698
+en_dot,target,en,Microsoft Zira Desktop,-1,85,Hey Dot,dot,Hey dot,dot,correct,0.01319
+en_dot,target,en,Microsoft Zira Desktop,-1,100,Hey Dot,dot,Hey dot,dot,correct,0.01086
+en_dot,target,en,Microsoft Zira Desktop,0,85,Hey Dot,dot,Hey dot,dot,correct,0.01253
+en_dot,target,en,Microsoft Zira Desktop,0,100,Hey Dot,dot,Hey dot,dot,correct,0.01064
+en_dot,target,en,Microsoft Zira Desktop,1,85,Hey Dot,dot,Hey dot,dot,correct,0.00944
+en_dot,target,en,Microsoft Zira Desktop,1,100,Hey Dot,dot,Hey dot,dot,correct,0.0114
+en_dot,target,en,Microsoft Zira Desktop,2,85,Hey Dot,dot,Hey dot.,dot,correct,0.02048
+en_dot,target,en,Microsoft Zira Desktop,2,100,Hey Dot,dot,Hey dot,dot,correct,0.01552
+en_dot,target,en,Microsoft Zira Desktop,3,85,Hey Dot,dot,Hey dot.,dot,correct,0.01464
+en_dot,target,en,Microsoft Zira Desktop,3,100,Hey Dot,dot,Hey dot.,dot,correct,0.01374
+en_dot,target,en,Microsoft Zira Desktop,4,85,Hey Dot,dot,"Hey, dot.",dot,correct,0.01841
+en_dot,target,en,Microsoft Zira Desktop,4,100,Hey Dot,dot,Hey dot.,dot,correct,0.01126
+en_dot,target,en,Microsoft Zira Desktop,5,85,Hey Dot,dot,Hey dot.,dot,correct,0.01373
+en_dot,target,en,Microsoft Zira Desktop,5,100,Hey Dot,dot,"Hey, dot.",dot,correct,0.01223
+en_muse,target,en,Microsoft Zira Desktop,-4,85,Hey Muse,muse,Hey muse,muse,correct,0.01468
+en_muse,target,en,Microsoft Zira Desktop,-4,100,Hey Muse,muse,Hey muse,muse,correct,0.01392
+en_muse,target,en,Microsoft Zira Desktop,-3,85,Hey Muse,muse,Hey views,,no_match,0.01174
+en_muse,target,en,Microsoft Zira Desktop,-3,100,Hey Muse,muse,Hey views,,no_match,0.01362
+en_muse,target,en,Microsoft Zira Desktop,-2,85,Hey Muse,muse,Hey muse,muse,correct,0.01115
+en_muse,target,en,Microsoft Zira Desktop,-2,100,Hey Muse,muse,Hey muse,muse,correct,0.0116
+en_muse,target,en,Microsoft Zira Desktop,-1,85,Hey Muse,muse,A muse.,,no_match,0.01244
+en_muse,target,en,Microsoft Zira Desktop,-1,100,Hey Muse,muse,Hey muse,muse,correct,0.011
+en_muse,target,en,Microsoft Zira Desktop,0,85,Hey Muse,muse,Hey muse,muse,correct,0.01097
+en_muse,target,en,Microsoft Zira Desktop,0,100,Hey Muse,muse,Hey muse,muse,correct,0.0095
+en_muse,target,en,Microsoft Zira Desktop,1,85,Hey Muse,muse,Hey muse,muse,correct,0.00899
+en_muse,target,en,Microsoft Zira Desktop,1,100,Hey Muse,muse,Hey muse,muse,correct,0.00798
+en_muse,target,en,Microsoft Zira Desktop,2,85,Hey Muse,muse,Hey muse,muse,correct,0.0083
+en_muse,target,en,Microsoft Zira Desktop,2,100,Hey Muse,muse,Hey muse,muse,correct,0.00793
+en_muse,target,en,Microsoft Zira Desktop,3,85,Hey Muse,muse,Hey muse,muse,correct,0.00753
+en_muse,target,en,Microsoft Zira Desktop,3,100,Hey Muse,muse,Hey muse,muse,correct,0.00732
+en_muse,target,en,Microsoft Zira Desktop,4,85,Hey Muse,muse,I am using,,no_match,0.00847
+en_muse,target,en,Microsoft Zira Desktop,4,100,Hey Muse,muse,I am use.,,no_match,0.0098
+en_muse,target,en,Microsoft Zira Desktop,5,85,Hey Muse,muse,I am used.,,no_match,0.00915
+en_muse,target,en,Microsoft Zira Desktop,5,100,Hey Muse,muse,I am used.,,no_match,0.00967
+neg_en_hello_dot,negative,en,Microsoft Zira Desktop,0,100,Hello Dot,,Hello dot.,,clean,0.01003
+neg_en_hello_muse,negative,en,Microsoft Zira Desktop,0,100,Hello Muse,,Hello Muse,,clean,0.0121
+neg_en_dot_only,negative,en,Microsoft Zira Desktop,0,100,Dot,,Dot.,,clean,0.01208
+neg_en_muse_only,negative,en,Microsoft Zira Desktop,0,100,Muse,,Muse.,,clean,0.0125
+neg_en_time,negative,en,Microsoft Zira Desktop,0,100,What time is it,,What time is it?,,clean,0.01857
+neg_en_weather,negative,en,Microsoft Zira Desktop,0,100,How is the weather tomorrow,,How is the weather tomorrow?,,clean,0.02185

@@ -1,0 +1,65 @@
+{
+  "model": "moonshine-en",
+  "model_files": {
+    "encoder": "encoder_model.ort",
+    "decoder": "decoder_model_merged.ort",
+    "tokens": "tokens.txt"
+  },
+  "license": "MIT (Moonshine English model and code)",
+  "evaluation": {
+    "data": "Windows SAPI TTS, 16 kHz mono WAV; no microphone",
+    "pipeline": "direct file decode; no VAD; no streaming endpoint detection",
+    "matching": "normalized canonical phrase is a substring of the transcript",
+    "hotwords": {
+      "enabled": false,
+      "score": null,
+      "phrase_count": 2,
+      "decoding_method": "greedy_search",
+      "beam": null
+    },
+    "latency_note": "decode_seconds is ASR decode time alone, not phrase-end-to-route latency. The sapi_ja_eval.ps1 results in this repository are non-real-time batch runs; the separate wsr_realtime_eval.ps1 covers a non-microphone real-time stream."
+  },
+  "environment": {
+    "sherpa_onnx": "2.0.4",
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 8
+  },
+  "per_target": {
+    "en_dot": {
+      "phrase": "Hey Dot",
+      "trials": 20,
+      "correct": 20,
+      "wrong_target": 0,
+      "no_match": 0,
+      "decode_seconds_p50": 0.01373,
+      "decode_seconds_p95": 0.02048
+    },
+    "en_muse": {
+      "phrase": "Hey Muse",
+      "trials": 20,
+      "correct": 13,
+      "wrong_target": 0,
+      "no_match": 7,
+      "decode_seconds_p50": 0.00967,
+      "decode_seconds_p95": 0.01392
+    }
+  },
+  "negatives": {
+    "clips": 6,
+    "false_wake_clips": 0,
+    "false_wake_clip_ids": []
+  },
+  "cross_fire_events": 0,
+  "resources": {
+    "rss_before_mb": 49.7,
+    "rss_after_load_mb": 148.3,
+    "peak_rss_mb": 154.6,
+    "rss_end_mb": 147.8,
+    "load_seconds": 0.402,
+    "total_wall_seconds": 0.583,
+    "cpu_seconds": 13.922,
+    "decode_seconds_p50": 0.01208,
+    "decode_seconds_p95": 0.02048
+  }
+}

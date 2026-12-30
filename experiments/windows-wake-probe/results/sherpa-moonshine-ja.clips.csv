@@ -1,0 +1,55 @@
+﻿clip_id,kind,lang,voice,rate,volume,text,expected_target,transcript,matched_targets,outcome,decode_seconds
+ja_dot,target,ja,Microsoft Haruka Desktop,-2,100,ハロードット,dot,ハロードット,dot,correct,0.02299
+ja_dot,target,ja,Microsoft Haruka Desktop,-1,100,ハロードット,dot,ハロードット。,dot,correct,0.02183
+ja_dot,target,ja,Microsoft Haruka Desktop,0,100,ハロードット,dot,ハロードット。,dot,correct,0.01914
+ja_dot,target,ja,Microsoft Haruka Desktop,1,100,ハロードット,dot,ハロードット。,dot,correct,0.01655
+ja_dot,target,ja,Microsoft Haruka Desktop,2,100,ハロードット,dot,あろうぞと。,,no_match,0.0173
+ja_dot,target,ja,Microsoft Ayumi,-2,100,ハロードット,dot,ハロードット。,dot,correct,0.02171
+ja_dot,target,ja,Microsoft Ayumi,-1,100,ハロードット,dot,ドット。,,no_match,0.01704
+ja_dot,target,ja,Microsoft Ayumi,0,100,ハロードット,dot,ロット。,,no_match,0.01503
+ja_dot,target,ja,Microsoft Ayumi,1,100,ハロードット,dot,ロット。,,no_match,0.01227
+ja_dot,target,ja,Microsoft Ayumi,2,100,ハロードット,dot,ハロードット。,dot,correct,0.02071
+ja_dot,target,ja,Microsoft Ichiro,-2,100,ハロードット,dot,ハロードット。,dot,correct,0.0219
+ja_dot,target,ja,Microsoft Ichiro,-1,100,ハロードット,dot,ハロードット,dot,correct,0.01797
+ja_dot,target,ja,Microsoft Ichiro,0,100,ハロードット,dot,ハロードット,dot,correct,0.01593
+ja_dot,target,ja,Microsoft Ichiro,1,100,ハロードット,dot,ハロードット,dot,correct,0.01717
+ja_dot,target,ja,Microsoft Ichiro,2,100,ハロードット,dot,と。,,no_match,0.01218
+ja_dot,target,ja,Microsoft Sayaka,-2,100,ハロードット,dot,ハロードッド。,,no_match,0.02304
+ja_dot,target,ja,Microsoft Sayaka,-1,100,ハロードット,dot,ちょっと。,,no_match,0.01882
+ja_dot,target,ja,Microsoft Sayaka,0,100,ハロードット,dot,ちょっと。,,no_match,0.01421
+ja_dot,target,ja,Microsoft Sayaka,1,100,ハロードット,dot,ハロードット,dot,correct,0.01435
+ja_dot,target,ja,Microsoft Sayaka,2,100,ハロードット,dot,ハロー・ゾット,,no_match,0.01763
+ja_muse,target,ja,Microsoft Haruka Desktop,-2,100,ハローミューズ,muse,ミューズ,,no_match,0.01466
+ja_muse,target,ja,Microsoft Haruka Desktop,-1,100,ハローミューズ,muse,ミューズ。,,no_match,0.01953
+ja_muse,target,ja,Microsoft Haruka Desktop,0,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.02234
+ja_muse,target,ja,Microsoft Haruka Desktop,1,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.01471
+ja_muse,target,ja,Microsoft Haruka Desktop,2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.01407
+ja_muse,target,ja,Microsoft Ayumi,-2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.02106
+ja_muse,target,ja,Microsoft Ayumi,-1,100,ハローミューズ,muse,ミューズ。,,no_match,0.01593
+ja_muse,target,ja,Microsoft Ayumi,0,100,ハローミューズ,muse,ミューズ。,,no_match,0.01365
+ja_muse,target,ja,Microsoft Ayumi,1,100,ハローミューズ,muse,ハロミューズ。,,no_match,0.01496
+ja_muse,target,ja,Microsoft Ayumi,2,100,ハローミューズ,muse,ハロウィーンズ。,,no_match,0.01589
+ja_muse,target,ja,Microsoft Ichiro,-2,100,ハローミューズ,muse,ハローミューズ。,muse,correct,0.02215
+ja_muse,target,ja,Microsoft Ichiro,-1,100,ハローミューズ,muse,ミューズ。,,no_match,0.01593
+ja_muse,target,ja,Microsoft Ichiro,0,100,ハローミューズ,muse,ミューズ。,,no_match,0.01498
+ja_muse,target,ja,Microsoft Ichiro,1,100,ハローミューズ,muse,ハローミューズ。,muse,correct,0.02037
+ja_muse,target,ja,Microsoft Ichiro,2,100,ハローミューズ,muse,ハローミューズ。,muse,correct,0.01846
+ja_muse,target,ja,Microsoft Sayaka,-2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.02088
+ja_muse,target,ja,Microsoft Sayaka,-1,100,ハローミューズ,muse,ミューズ。,,no_match,0.01461
+ja_muse,target,ja,Microsoft Sayaka,0,100,ハローミューズ,muse,μ’ｓ。,,no_match,0.01782
+ja_muse,target,ja,Microsoft Sayaka,1,100,ハローミューズ,muse,ニューズ。,,no_match,0.01603
+ja_muse,target,ja,Microsoft Sayaka,2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.01782
+neg_ja_hello_dot,negative,ja,Microsoft Haruka Desktop,0,100,こんにちは、ドット,,こんにちは、ドット,,clean,0.03237
+neg_ja_hello_muse,negative,ja,Microsoft Haruka Desktop,0,100,こんにちは、ミューズ,,こんにちは、ミューズ,,clean,0.03049
+neg_ja_hello_world,negative,ja,Microsoft Ayumi,0,100,ハローワールド,,ワールド。,,clean,0.01731
+neg_ja_dot_only,negative,ja,Microsoft Sayaka,0,100,ドット,,どった。,,clean,0.01529
+neg_ja_muse_only,negative,ja,Microsoft Ichiro,0,100,ミューズ,,ニューズ。,,clean,0.01587
+neg_ja_hey_dot,negative,ja,Microsoft Haruka Desktop,0,100,ヘイ、ドット,,へえ、どっと。,,clean,0.01954
+neg_ja_hey_muse,negative,ja,Microsoft Haruka Desktop,0,100,ヘイ、ミューズ,,へ っ ミ ュ ー ズ,,clean,0.02488
+neg_ja_both_topic,negative,ja,Microsoft Ayumi,0,100,今日はドットとミューズについて話しましょう,,ドットとミューズについて話しましょう。,,clean,0.04551
+neg_ja_weather,negative,ja,Microsoft Haruka Desktop,0,100,今日はいい天気ですね,,きょうはいい天気ですね。,,clean,0.02443
+neg_ja_timer,negative,ja,Microsoft Sayaka,0,100,タイマーを三十分にセットして,,タイマーを３０分にセットして。,,clean,0.03837
+neg_ja_music,negative,ja,Microsoft Ichiro,0,100,音楽を再生して,,音楽を再生して。,,clean,0.02222
+neg_ja_news,negative,ja,Microsoft Ayumi,0,100,ニュースを教えて,,ニュースを教えて。,,clean,0.02305
+neg_ja_thanks,negative,ja,Microsoft Haruka Desktop,0,100,ありがとうございます,,ありがとうございます。,,clean,0.02964
+neg_ja_schedule,negative,ja,Microsoft Sayaka,0,100,明日の予定を確認してください,,明日の予定を確認してください。,,clean,0.04728

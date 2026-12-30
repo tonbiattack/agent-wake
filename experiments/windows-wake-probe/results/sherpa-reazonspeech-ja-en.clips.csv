@@ -1,0 +1,101 @@
+﻿clip_id,kind,lang,voice,rate,volume,text,expected_target,transcript,matched_targets,outcome,decode_seconds
+ja_dot,target,ja,Microsoft Haruka Desktop,-2,100,ハロードット,dot,HOR DO,,no_match,0.04447
+ja_dot,target,ja,Microsoft Haruka Desktop,-1,100,ハロードット,dot,,,no_match,0.02948
+ja_dot,target,ja,Microsoft Haruka Desktop,0,100,ハロードット,dot,ドット,,no_match,0.03664
+ja_dot,target,ja,Microsoft Haruka Desktop,1,100,ハロードット,dot,,,no_match,0.03058
+ja_dot,target,ja,Microsoft Haruka Desktop,2,100,ハロードット,dot,,,no_match,0.03161
+ja_dot,target,ja,Microsoft Ayumi,-2,100,ハロードット,dot,ドット,,no_match,0.04854
+ja_dot,target,ja,Microsoft Ayumi,-1,100,ハロードット,dot,ドット,,no_match,0.03542
+ja_dot,target,ja,Microsoft Ayumi,0,100,ハロードット,dot,ドット,,no_match,0.03339
+ja_dot,target,ja,Microsoft Ayumi,1,100,ハロードット,dot,ドット,,no_match,0.04567
+ja_dot,target,ja,Microsoft Ayumi,2,100,ハロードット,dot,ド,,no_match,0.02989
+ja_dot,target,ja,Microsoft Ichiro,-2,100,ハロードット,dot,どっと,,no_match,0.03735
+ja_dot,target,ja,Microsoft Ichiro,-1,100,ハロードット,dot,どっと,,no_match,0.02971
+ja_dot,target,ja,Microsoft Ichiro,0,100,ハロードット,dot,どっと,,no_match,0.02427
+ja_dot,target,ja,Microsoft Ichiro,1,100,ハロードット,dot,どっと,,no_match,0.02642
+ja_dot,target,ja,Microsoft Ichiro,2,100,ハロードット,dot,っと,,no_match,0.0269
+ja_dot,target,ja,Microsoft Sayaka,-2,100,ハロードット,dot,ハロードット,dot,correct,0.02818
+ja_dot,target,ja,Microsoft Sayaka,-1,100,ハロードット,dot,ドット,,no_match,0.02583
+ja_dot,target,ja,Microsoft Sayaka,0,100,ハロードット,dot,ドット,,no_match,0.0234
+ja_dot,target,ja,Microsoft Sayaka,1,100,ハロードット,dot,ドット,,no_match,0.02444
+ja_dot,target,ja,Microsoft Sayaka,2,100,ハロードット,dot,DO,,no_match,0.02229
+ja_muse,target,ja,Microsoft Haruka Desktop,-2,100,ハローミューズ,muse,HAD ALL MUSES,,no_match,0.028
+ja_muse,target,ja,Microsoft Haruka Desktop,-1,100,ハローミューズ,muse,HER OWN MUSES,,no_match,0.02931
+ja_muse,target,ja,Microsoft Haruka Desktop,0,100,ハローミューズ,muse,HAD ALL MUSIC,,no_match,0.0245
+ja_muse,target,ja,Microsoft Haruka Desktop,1,100,ハローミューズ,muse,HAD ALL MUSES,,no_match,0.0228
+ja_muse,target,ja,Microsoft Haruka Desktop,2,100,ハローミューズ,muse,HOS,,no_match,0.02041
+ja_muse,target,ja,Microsoft Ayumi,-2,100,ハローミューズ,muse,HOLLO MUSE,,no_match,0.02707
+ja_muse,target,ja,Microsoft Ayumi,-1,100,ハローミューズ,muse,HELLO MUSE,,no_match,0.03052
+ja_muse,target,ja,Microsoft Ayumi,0,100,ハローミューズ,muse,ミューズ,,no_match,0.0216
+ja_muse,target,ja,Microsoft Ayumi,1,100,ハローミューズ,muse,ミューズ,,no_match,0.02435
+ja_muse,target,ja,Microsoft Ayumi,2,100,ハローミューズ,muse,ミューズ,,no_match,0.02137
+ja_muse,target,ja,Microsoft Ichiro,-2,100,ハローミューズ,muse,HOLLOW MUSE,,no_match,0.02998
+ja_muse,target,ja,Microsoft Ichiro,-1,100,ハローミューズ,muse,HELLO ミューズ,,no_match,0.02922
+ja_muse,target,ja,Microsoft Ichiro,0,100,ハローミューズ,muse,ミューズ,,no_match,0.02684
+ja_muse,target,ja,Microsoft Ichiro,1,100,ハローミューズ,muse,ミューズ,,no_match,0.02221
+ja_muse,target,ja,Microsoft Ichiro,2,100,ハローミューズ,muse,ミューズ,,no_match,0.02204
+ja_muse,target,ja,Microsoft Sayaka,-2,100,ハローミューズ,muse,HOTEL MUSE,,no_match,0.02741
+ja_muse,target,ja,Microsoft Sayaka,-1,100,ハローミューズ,muse,HELLO MUSE,,no_match,0.02944
+ja_muse,target,ja,Microsoft Sayaka,0,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.02699
+ja_muse,target,ja,Microsoft Sayaka,1,100,ハローミューズ,muse,ミューズ,,no_match,0.0244
+ja_muse,target,ja,Microsoft Sayaka,2,100,ハローミューズ,muse,ミューズ,,no_match,0.0244
+en_dot,target,en,Microsoft Zira Desktop,-4,85,Hey Dot,dot,HAY DOT,,no_match,0.02896
+en_dot,target,en,Microsoft Zira Desktop,-4,100,Hey Dot,dot,HEY DOT,dot,correct,0.02605
+en_dot,target,en,Microsoft Zira Desktop,-3,85,Hey Dot,dot,HAY DOT,,no_match,0.03632
+en_dot,target,en,Microsoft Zira Desktop,-3,100,Hey Dot,dot,HAY DOT,,no_match,0.02156
+en_dot,target,en,Microsoft Zira Desktop,-2,85,Hey Dot,dot,HAY DOT,,no_match,0.02215
+en_dot,target,en,Microsoft Zira Desktop,-2,100,Hey Dot,dot,HAY DOT,,no_match,0.0216
+en_dot,target,en,Microsoft Zira Desktop,-1,85,Hey Dot,dot,HAY DOT,,no_match,0.02329
+en_dot,target,en,Microsoft Zira Desktop,-1,100,Hey Dot,dot,HAY DOT,,no_match,0.01997
+en_dot,target,en,Microsoft Zira Desktop,0,85,Hey Dot,dot,HAY DOT,,no_match,0.01882
+en_dot,target,en,Microsoft Zira Desktop,0,100,Hey Dot,dot,HAY DOT,,no_match,0.02297
+en_dot,target,en,Microsoft Zira Desktop,1,85,Hey Dot,dot,HE DOT,,no_match,0.01969
+en_dot,target,en,Microsoft Zira Desktop,1,100,Hey Dot,dot,HE DOT,,no_match,0.02005
+en_dot,target,en,Microsoft Zira Desktop,2,85,Hey Dot,dot,HE DOT,,no_match,0.02083
+en_dot,target,en,Microsoft Zira Desktop,2,100,Hey Dot,dot,HE DOT,,no_match,0.01847
+en_dot,target,en,Microsoft Zira Desktop,3,85,Hey Dot,dot,HAY DOT,,no_match,0.01816
+en_dot,target,en,Microsoft Zira Desktop,3,100,Hey Dot,dot,HEDOTTE,,no_match,0.01782
+en_dot,target,en,Microsoft Zira Desktop,4,85,Hey Dot,dot,HE DOT,,no_match,0.01864
+en_dot,target,en,Microsoft Zira Desktop,4,100,Hey Dot,dot,HE DOT,,no_match,0.01665
+en_dot,target,en,Microsoft Zira Desktop,5,85,Hey Dot,dot,はい,,no_match,0.01923
+en_dot,target,en,Microsoft Zira Desktop,5,100,Hey Dot,dot,HE,,no_match,0.01408
+en_muse,target,en,Microsoft Zira Desktop,-4,85,Hey Muse,muse,HAY MUSE,,no_match,0.03101
+en_muse,target,en,Microsoft Zira Desktop,-4,100,Hey Muse,muse,HAY MUSE,,no_match,0.03192
+en_muse,target,en,Microsoft Zira Desktop,-3,85,Hey Muse,muse,HAY MUSE,,no_match,0.02975
+en_muse,target,en,Microsoft Zira Desktop,-3,100,Hey Muse,muse,HAY MUSE,,no_match,0.0287
+en_muse,target,en,Microsoft Zira Desktop,-2,85,Hey Muse,muse,HAY MUSE,,no_match,0.03209
+en_muse,target,en,Microsoft Zira Desktop,-2,100,Hey Muse,muse,HAY MUSE,,no_match,0.02859
+en_muse,target,en,Microsoft Zira Desktop,-1,85,Hey Muse,muse,HAYE MUSED,,no_match,0.02892
+en_muse,target,en,Microsoft Zira Desktop,-1,100,Hey Muse,muse,HAYE MUSED,,no_match,0.02428
+en_muse,target,en,Microsoft Zira Desktop,0,85,Hey Muse,muse,HAY MUSE,,no_match,0.02476
+en_muse,target,en,Microsoft Zira Desktop,0,100,Hey Muse,muse,HAY MUSE,,no_match,0.03404
+en_muse,target,en,Microsoft Zira Desktop,1,85,Hey Muse,muse,HAY MUSE,,no_match,0.02824
+en_muse,target,en,Microsoft Zira Desktop,1,100,Hey Muse,muse,HAY MUSE,,no_match,0.01967
+en_muse,target,en,Microsoft Zira Desktop,2,85,Hey Muse,muse,HAY MEW'S,,no_match,0.02114
+en_muse,target,en,Microsoft Zira Desktop,2,100,Hey Muse,muse,HAY MEW'S,,no_match,0.01912
+en_muse,target,en,Microsoft Zira Desktop,3,85,Hey Muse,muse,HAM US,,no_match,0.01803
+en_muse,target,en,Microsoft Zira Desktop,3,100,Hey Muse,muse,HAM US,,no_match,0.01773
+en_muse,target,en,Microsoft Zira Desktop,4,85,Hey Muse,muse,AMUSED,,no_match,0.01951
+en_muse,target,en,Microsoft Zira Desktop,4,100,Hey Muse,muse,AMUSED,,no_match,0.01809
+en_muse,target,en,Microsoft Zira Desktop,5,85,Hey Muse,muse,AMUS,,no_match,0.01877
+en_muse,target,en,Microsoft Zira Desktop,5,100,Hey Muse,muse,AMUS,,no_match,0.01713
+neg_ja_hello_dot,negative,ja,Microsoft Haruka Desktop,0,100,こんにちは、ドット,,こんにちはドット,,clean,0.03244
+neg_ja_hello_muse,negative,ja,Microsoft Haruka Desktop,0,100,こんにちは、ミューズ,,こんにちはミューズ,,clean,0.03105
+neg_ja_hello_world,negative,ja,Microsoft Ayumi,0,100,ハローワールド,,ワールド,,clean,0.02949
+neg_ja_dot_only,negative,ja,Microsoft Sayaka,0,100,ドット,,ドット,,clean,0.02289
+neg_ja_muse_only,negative,ja,Microsoft Ichiro,0,100,ミューズ,,ニューズ,,clean,0.02423
+neg_ja_hey_dot,negative,ja,Microsoft Haruka Desktop,0,100,ヘイ、ドット,,HE DOTO,,clean,0.0288
+neg_ja_hey_muse,negative,ja,Microsoft Haruka Desktop,0,100,ヘイ、ミューズ,,HIT MUSED,,clean,0.03116
+neg_ja_both_topic,negative,ja,Microsoft Ayumi,0,100,今日はドットとミューズについて話しましょう,,ドットとミューズについて話しましょう,,clean,0.0427
+neg_ja_weather,negative,ja,Microsoft Haruka Desktop,0,100,今日はいい天気ですね,,今日はいい天気ですね,,clean,0.02582
+neg_ja_timer,negative,ja,Microsoft Sayaka,0,100,タイマーを三十分にセットして,,タイマーを三十分にセットして,,clean,0.0433
+neg_ja_music,negative,ja,Microsoft Ichiro,0,100,音楽を再生して,,音楽を再生して,,clean,0.03058
+neg_ja_news,negative,ja,Microsoft Ayumi,0,100,ニュースを教えて,,ニュースを教えて,,clean,0.02903
+neg_ja_thanks,negative,ja,Microsoft Haruka Desktop,0,100,ありがとうございます,,ありがとうございます,,clean,0.03386
+neg_ja_schedule,negative,ja,Microsoft Sayaka,0,100,明日の予定を確認してください,,明日の予定を確認してください,,clean,0.04692
+neg_en_hello_dot,negative,en,Microsoft Zira Desktop,0,100,Hello Dot,,HELLO DOT,,clean,0.03083
+neg_en_hello_muse,negative,en,Microsoft Zira Desktop,0,100,Hello Muse,,HELLO MUSE,,clean,0.0286
+neg_en_dot_only,negative,en,Microsoft Zira Desktop,0,100,Dot,,DOT,,clean,0.0261
+neg_en_muse_only,negative,en,Microsoft Zira Desktop,0,100,Muse,,MUSE,,clean,0.021
+neg_en_time,negative,en,Microsoft Zira Desktop,0,100,What time is it,,WHAT TIME IS IT,,clean,0.0294
+neg_en_weather,negative,en,Microsoft Zira Desktop,0,100,How is the weather tomorrow,,HOW IS THE WEATHER TOMORROW,,clean,0.03427

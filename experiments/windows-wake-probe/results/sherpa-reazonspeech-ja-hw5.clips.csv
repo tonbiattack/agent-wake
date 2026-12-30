@@ -1,0 +1,55 @@
+﻿clip_id,kind,lang,voice,rate,volume,text,expected_target,transcript,matched_targets,outcome,decode_seconds
+ja_dot,target,ja,Microsoft Haruka Desktop,-2,100,ハロードット,dot,ハロードット,dot,correct,0.06371
+ja_dot,target,ja,Microsoft Haruka Desktop,-1,100,ハロードット,dot,ドット,,no_match,0.0477
+ja_dot,target,ja,Microsoft Haruka Desktop,0,100,ハロードット,dot,ハロードット,dot,correct,0.0597
+ja_dot,target,ja,Microsoft Haruka Desktop,1,100,ハロードット,dot,ッハロードット,dot,correct,0.05069
+ja_dot,target,ja,Microsoft Haruka Desktop,2,100,ハロードット,dot,ハロードット,dot,correct,0.04629
+ja_dot,target,ja,Microsoft Ayumi,-2,100,ハロードット,dot,ハロードット,dot,correct,0.06889
+ja_dot,target,ja,Microsoft Ayumi,-1,100,ハロードット,dot,ドット,,no_match,0.05931
+ja_dot,target,ja,Microsoft Ayumi,0,100,ハロードット,dot,ドット,,no_match,0.06012
+ja_dot,target,ja,Microsoft Ayumi,1,100,ハロードット,dot,ドット,,no_match,0.06298
+ja_dot,target,ja,Microsoft Ayumi,2,100,ハロードット,dot,ドット,,no_match,0.05093
+ja_dot,target,ja,Microsoft Ichiro,-2,100,ハロードット,dot,ハロードット,dot,correct,0.0819
+ja_dot,target,ja,Microsoft Ichiro,-1,100,ハロードット,dot,ドット,,no_match,0.07207
+ja_dot,target,ja,Microsoft Ichiro,0,100,ハロードット,dot,ドット,,no_match,0.06033
+ja_dot,target,ja,Microsoft Ichiro,1,100,ハロードット,dot,ドット,,no_match,0.06804
+ja_dot,target,ja,Microsoft Ichiro,2,100,ハロードット,dot,ット,,no_match,0.03927
+ja_dot,target,ja,Microsoft Sayaka,-2,100,ハロードット,dot,ハロードット,dot,correct,0.06377
+ja_dot,target,ja,Microsoft Sayaka,-1,100,ハロードット,dot,ドット,,no_match,0.04678
+ja_dot,target,ja,Microsoft Sayaka,0,100,ハロードット,dot,ヨット,,no_match,0.05111
+ja_dot,target,ja,Microsoft Sayaka,1,100,ハロードット,dot,ドット,,no_match,0.05614
+ja_dot,target,ja,Microsoft Sayaka,2,100,ハロードット,dot,ドット,,no_match,0.04706
+ja_muse,target,ja,Microsoft Haruka Desktop,-2,100,ハローミューズ,muse,ミューズ,,no_match,0.05869
+ja_muse,target,ja,Microsoft Haruka Desktop,-1,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.05941
+ja_muse,target,ja,Microsoft Haruka Desktop,0,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.04133
+ja_muse,target,ja,Microsoft Haruka Desktop,1,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.0604
+ja_muse,target,ja,Microsoft Haruka Desktop,2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.04993
+ja_muse,target,ja,Microsoft Ayumi,-2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.06334
+ja_muse,target,ja,Microsoft Ayumi,-1,100,ハローミューズ,muse,ミューズ,,no_match,0.07857
+ja_muse,target,ja,Microsoft Ayumi,0,100,ハローミューズ,muse,ミューズ,,no_match,0.05201
+ja_muse,target,ja,Microsoft Ayumi,1,100,ハローミューズ,muse,ミューズ,,no_match,0.0358
+ja_muse,target,ja,Microsoft Ayumi,2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.03788
+ja_muse,target,ja,Microsoft Ichiro,-2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.0578
+ja_muse,target,ja,Microsoft Ichiro,-1,100,ハローミューズ,muse,ミューズ,,no_match,0.05352
+ja_muse,target,ja,Microsoft Ichiro,0,100,ハローミューズ,muse,ミューズ,,no_match,0.06579
+ja_muse,target,ja,Microsoft Ichiro,1,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.04076
+ja_muse,target,ja,Microsoft Ichiro,2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.04097
+ja_muse,target,ja,Microsoft Sayaka,-2,100,ハローミューズ,muse,ハローミューズ,muse,correct,0.0631
+ja_muse,target,ja,Microsoft Sayaka,-1,100,ハローミューズ,muse,ミューズ,,no_match,0.04727
+ja_muse,target,ja,Microsoft Sayaka,0,100,ハローミューズ,muse,ミューズ,,no_match,0.06369
+ja_muse,target,ja,Microsoft Sayaka,1,100,ハローミューズ,muse,ミューズ,,no_match,0.05112
+ja_muse,target,ja,Microsoft Sayaka,2,100,ハローミューズ,muse,ハロ,,no_match,0.0402
+neg_ja_hello_dot,negative,ja,Microsoft Haruka Desktop,0,100,こんにちは、ドット,,ドット,,clean,0.06582
+neg_ja_hello_muse,negative,ja,Microsoft Haruka Desktop,0,100,こんにちは、ミューズ,,ミューズ,,clean,0.08679
+neg_ja_hello_world,negative,ja,Microsoft Ayumi,0,100,ハローワールド,,ワールド,,clean,0.06115
+neg_ja_dot_only,negative,ja,Microsoft Sayaka,0,100,ドット,,ドット,,clean,0.03149
+neg_ja_muse_only,negative,ja,Microsoft Ichiro,0,100,ミューズ,,ミューズ,,clean,0.04999
+neg_ja_hey_dot,negative,ja,Microsoft Haruka Desktop,0,100,ヘイ、ドット,,ドット,,clean,0.0432
+neg_ja_hey_muse,negative,ja,Microsoft Haruka Desktop,0,100,ヘイ、ミューズ,,ミューズ,,clean,0.06121
+neg_ja_both_topic,negative,ja,Microsoft Ayumi,0,100,今日はドットとミューズについて話しましょう,,ドットとミューズについて話しましょう,,clean,0.11046
+neg_ja_weather,negative,ja,Microsoft Haruka Desktop,0,100,今日はいい天気ですね,,いい天気ですね,,clean,0.07196
+neg_ja_timer,negative,ja,Microsoft Sayaka,0,100,タイマーを三十分にセットして,,タイマーを三時十分にセットして,,clean,0.1116
+neg_ja_music,negative,ja,Microsoft Ichiro,0,100,音楽を再生して,,音楽を再生して,,clean,0.09167
+neg_ja_news,negative,ja,Microsoft Ayumi,0,100,ニュースを教えて,,ニュースを教えて,,clean,0.06887
+neg_ja_thanks,negative,ja,Microsoft Haruka Desktop,0,100,ありがとうございます,,ありがとうございます,,clean,0.06126
+neg_ja_schedule,negative,ja,Microsoft Sayaka,0,100,明日の予定を確認してください,,明日の予定を確認してください,,clean,0.10303

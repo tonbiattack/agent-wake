@@ -1,0 +1,66 @@
+{
+  "model": "reazonspeech-ja",
+  "model_files": {
+    "encoder": "encoder-epoch-99-avg-1.int8.onnx",
+    "decoder": "decoder-epoch-99-avg-1.int8.onnx",
+    "joiner": "joiner-epoch-99-avg-1.int8.onnx",
+    "tokens": "tokens.txt"
+  },
+  "license": "Apache-2.0 (ReazonSpeech k2 v2 model); sherpa-onnx itself Apache-2.0",
+  "evaluation": {
+    "data": "Windows SAPI TTS, 16 kHz mono WAV; no microphone",
+    "pipeline": "direct file decode; no VAD; no streaming endpoint detection",
+    "matching": "normalized canonical phrase is a substring of the transcript",
+    "hotwords": {
+      "enabled": false,
+      "score": null,
+      "phrase_count": 2,
+      "decoding_method": "greedy_search",
+      "beam": null
+    },
+    "latency_note": "decode_seconds is ASR decode time alone, not phrase-end-to-route latency. The sapi_ja_eval.ps1 results in this repository are non-real-time batch runs; the separate wsr_realtime_eval.ps1 covers a non-microphone real-time stream."
+  },
+  "environment": {
+    "sherpa_onnx": "2.0.4",
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 8
+  },
+  "per_target": {
+    "ja_dot": {
+      "phrase": "ハロードット",
+      "trials": 20,
+      "correct": 1,
+      "wrong_target": 0,
+      "no_match": 19,
+      "decode_seconds_p50": 0.0432,
+      "decode_seconds_p95": 0.06977
+    },
+    "ja_muse": {
+      "phrase": "ハローミューズ",
+      "trials": 20,
+      "correct": 0,
+      "wrong_target": 0,
+      "no_match": 20,
+      "decode_seconds_p50": 0.03341,
+      "decode_seconds_p95": 0.03911
+    }
+  },
+  "negatives": {
+    "clips": 14,
+    "false_wake_clips": 0,
+    "false_wake_clip_ids": []
+  },
+  "cross_fire_events": 0,
+  "resources": {
+    "rss_before_mb": 49.8,
+    "rss_after_load_mb": 301.6,
+    "peak_rss_mb": 339.8,
+    "rss_end_mb": 338.7,
+    "load_seconds": 1.49,
+    "total_wall_seconds": 2.218,
+    "cpu_seconds": 50.922,
+    "decode_seconds_p50": 0.03737,
+    "decode_seconds_p95": 0.06869
+  }
+}
