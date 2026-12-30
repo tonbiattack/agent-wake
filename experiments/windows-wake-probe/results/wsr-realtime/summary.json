@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "engine": "Windows Speech Recognizer 8.0 via System.Speech.Recognition.SpeechRecognitionEngine",
+    "input": "16 kHz mono TTS WAV fed through a real-time paced stream; no microphone; no speaker playback",
+    "grammar": "ハロードット / ハローミューズ",
+    "culture": "ja-JP",
+    "trailing_silence_seconds": 1.0,
+    "speech_end_detection": "last 20 ms frame above -40 dBFS",
+    "latency_definition": "milliseconds from the speech-end timestamp (audio position) to the SpeechRecognized event",
+    "note": "This is a non-microphone real-time stream test. Microphone capture, room noise, and end-to-end routing are not included. Trailing silence gives the engine time to emit its result before end-of-stream."
+  },
+  "total": 40,
+  "recognized_correct": 38,
+  "recognition_errors": 2,
+  "events_before_end_of_stream": 38,
+  "latency_ms": {
+    "count": 38,
+    "min": 518.08,
+    "median": 588.16,
+    "p95": 647.52,
+    "max": 648.06
+  },
+  "per_target": {
+    "dot": {
+      "trials": 20,
+      "correct": 18
+    },
+    "muse": {
+      "trials": 20,
+      "correct": 20
+    }
+  }
+}

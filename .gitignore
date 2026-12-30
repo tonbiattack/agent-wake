@@ -1,0 +1,6 @@
+# Generated audio and local model downloads for the probe (do not commit).
+experiments/windows-wake-probe/data/
+models/
+.venv/
+__pycache__/
+*.pyc

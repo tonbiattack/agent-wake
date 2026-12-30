@@ -1,0 +1,84 @@
+{
+  "model": "reazonspeech-ja-en",
+  "model_files": {
+    "encoder": "encoder-epoch-35-avg-1.int8.onnx",
+    "decoder": "decoder-epoch-35-avg-1.int8.onnx",
+    "joiner": "joiner-epoch-35-avg-1.int8.onnx",
+    "tokens": "tokens.txt"
+  },
+  "license": "Export points to reazon-research/reazonspeech-k2-v2-ja-en. The Japanese-only parent is Apache-2.0, but the bilingual export's explicit license was not confirmed.",
+  "evaluation": {
+    "data": "Windows SAPI TTS, 16 kHz mono WAV; no microphone",
+    "pipeline": "direct file decode; no VAD; no streaming endpoint detection",
+    "matching": "normalized canonical phrase is a substring of the transcript",
+    "hotwords": {
+      "enabled": false,
+      "score": null,
+      "phrase_count": 4,
+      "decoding_method": "greedy_search",
+      "beam": null
+    },
+    "latency_note": "decode_seconds is ASR decode time alone, not phrase-end-to-route latency. The sapi_ja_eval.ps1 results in this repository are non-real-time batch runs; the separate wsr_realtime_eval.ps1 covers a non-microphone real-time stream."
+  },
+  "environment": {
+    "sherpa_onnx": "2.0.4",
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 8
+  },
+  "per_target": {
+    "ja_dot": {
+      "phrase": "ハロードット",
+      "trials": 20,
+      "correct": 1,
+      "wrong_target": 0,
+      "no_match": 19,
+      "decode_seconds_p50": 0.02971,
+      "decode_seconds_p95": 0.04567
+    },
+    "ja_muse": {
+      "phrase": "ハローミューズ",
+      "trials": 20,
+      "correct": 1,
+      "wrong_target": 0,
+      "no_match": 19,
+      "decode_seconds_p50": 0.0245,
+      "decode_seconds_p95": 0.02998
+    },
+    "en_dot": {
+      "phrase": "Hey Dot",
+      "trials": 20,
+      "correct": 1,
+      "wrong_target": 0,
+      "no_match": 19,
+      "decode_seconds_p50": 0.01997,
+      "decode_seconds_p95": 0.02896
+    },
+    "en_muse": {
+      "phrase": "Hey Muse",
+      "trials": 20,
+      "correct": 0,
+      "wrong_target": 0,
+      "no_match": 20,
+      "decode_seconds_p50": 0.02428,
+      "decode_seconds_p95": 0.03209
+    }
+  },
+  "negatives": {
+    "clips": 20,
+    "false_wake_clips": 0,
+    "false_wake_clip_ids": []
+  },
+  "cross_fire_events": 0,
+  "resources": {
+    "rss_before_mb": 49.8,
+    "rss_after_load_mb": 199.1,
+    "peak_rss_mb": 238.1,
+    "rss_end_mb": 238.1,
+    "load_seconds": 1.217,
+    "total_wall_seconds": 2.687,
+    "cpu_seconds": 61.016,
+    "decode_seconds_p50": 0.02642,
+    "decode_seconds_p95": 0.0427
+  }
+}
