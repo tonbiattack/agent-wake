@@ -1,0 +1,86 @@
+# Android プロトタイプ
+
+Agent Wake の Android 実装（Kotlin / AudioRecord / sherpa-onnx + Whisper tiny multilingual）。
+**エミュレータ用の実験実装であり、物理 Pixel での検証は未完了**である。
+
+## 必要なもの
+
+- JDK 21
+- Android SDK（compileSdk / targetSdk 36、minSdk 26）
+- Android エミュレータまたは端末
+- 初回ビルド時のネットワーク（モデルと sherpa-onnx AAR を取得する）
+
+## ビルド
+
+```powershell
+cd android
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```
+
+ビルドは次のアセットを GitHub Releases から取得し、SHA-256 を検証する。リポジトリには
+含めない。
+
+- `sherpa-onnx-2.0.4.aar`（`app/libs/`）
+- `sherpa-onnx-whisper-tiny.tar.bz2` から展開する
+  `tiny-encoder.int8.onnx`、`tiny-decoder.int8.onnx`、`tiny-tokens.txt`
+  （`app/src/main/assets/models/`）
+
+APK は `app/build/outputs/apk/debug/app-debug.apk` に生成される。モデルと AAR を同梱するため
+デバッグ APK は約 311 MB ある。
+
+## エミュレータへのインストールと起動
+
+```powershell
+adb install -r android\app\build\outputs\apk\debug\app-debug.apk
+adb shell pm grant com.tonbiattack.agentwake android.permission.RECORD_AUDIO
+adb shell pm grant com.tonbiattack.agentwake android.permission.POST_NOTIFICATIONS
+adb shell am start -n com.tonbiattack.agentwake/.MainActivity
+```
+
+Android 13 以上では通知権限も必要。`pm clear` 後に権限が消えるため、再インストールや
+データ消去の後は再度付与する。
+
+## 使い方
+
+1. 「マイク権限を確認」でマイク権限を付与する。
+2. 「待機を開始」でフォアグラウンドサービスを開始する。通知に待機中とマイク使用中が表示される。
+3. 設定されたフレーズ（既定: 「ハロードット」「ハローミューズ」）を話す。
+4. 対象アプリが登録されていれば、そのアプリまたは URL を開く。Dots / Muse は現時点で
+   起動のみで、音声入力の開始は自動化しない。
+5. 「停止」で待機を終了する。
+
+設定はアプリの `files/config.json` に JSON で保存される。既定の `confidenceThreshold` は 0.65。
+マイク、しきい値、フレーズ、起動先は `Config.kt` のスキーマに従う。設定の検証に失敗した
+場合は待機を開始しない。
+
+## 音声認識
+
+- 16 kHz / 16-bit / mono の入力をエネルギー VAD で発話単位に区切る。
+- 発話全体を Whisper tiny multilingual に渡す。2 回目の VAD は使わない（短い日本語の
+  呼びかけが途中で切られるのを避けるため）。
+- フレーズ照合は正規化とレーベンシュタイン類似度を使う。日本語は空白を無視し、
+  英語は先頭語の類似度も確認する。
+- モデルは端末内で推論し、音声を外部へ送信しない。録音を保存しない。
+
+## 検証済みの範囲
+
+- Android ユニットテスト 9/9
+- エミュレータ（API 36）でフォアグラウンドサービス、マイク使用中の通知、開始・停止
+- エミュレータで WAV デバッグ: 日本語 2 フレーズの認識、否定 1 件と英語の否定 3 件の拒否
+- 詳細な結果とコマンドは [docs/verification.md](../docs/verification.md)
+
+## 未検証・制限
+
+- **物理 Pixel での動作は未検証**。画面 OFF、ロック、着信、省電力、再起動、電池消費は未測定。
+- **実マイク入力での認識は未検証**。WAV デバッグの時間はエンジン初期化を含み、
+  定常状態の遅延ではない。
+- エミュレータに Dots / Muse が無いため、対象アプリの起動と音声開始は未検証。
+  現行実装は launch-only と通知フォールバックのみ。
+- Android の Dots 画面遷移・音声開始アダプタは未実装。
+- リリースビルド、署名、配布サイズの最適化は未実施。
+
+## ライセンス
+
+アプリ本体は MIT。同梱する Whisper（MIT）、sherpa-onnx（Apache-2.0）、ONNX Runtime（MIT）、
+Kotlin standard library（Apache-2.0）の表示は
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) と `licenses/` を参照。

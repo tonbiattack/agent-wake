@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test
+        run: dotnet test AgentWake.slnx -c Release
+      - name: Check vulnerable NuGet packages
+        run: dotnet list AgentWake.slnx package --vulnerable --include-transitive
+      - name: Publish app and CLI
+        run: |
+          dotnet publish src\AgentWake.App\AgentWake.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts\windows\app
+          dotnet publish src\AgentWake.Cli\AgentWake.Cli.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts\windows\cli
+          Copy-Item LICENSE,THIRD_PARTY_NOTICES.md artifacts\windows\
+          Copy-Item licenses artifacts\windows\licenses -Recurse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-package
+          path: artifacts/windows
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.1.0 platform-tools'
+      - name: Unit tests and debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug
+      - name: Collect notices
+        run: |
+          mkdir -p artifacts/android
+          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/android/
+          cp LICENSE THIRD_PARTY_NOTICES.md artifacts/android/
+          cp -r licenses artifacts/android/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug
+          path: artifacts/android
