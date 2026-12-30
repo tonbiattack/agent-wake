@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AgentWake.App/AgentWake.App.csproj" />
+    <Project Path="src/AgentWake.Cli/AgentWake.Cli.csproj" />
+    <Project Path="src/AgentWake.Core/AgentWake.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgentWake.Tests/AgentWake.Tests.csproj" />
+  </Folder>
+</Solution>
