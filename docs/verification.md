@@ -95,8 +95,8 @@ adb -s emulator-5554 shell pm grant com.tonbiattack.agentwake android.permission
 - フォアグラウンドサービス、マイク使用中の通知、開始・停止はエミュレータで確認した。
 - ステータス表示の重複を修正し、`停止中` / `停止しました。`、`待機中` / `(マイク使用中)` の
   表示になることを確認した。
-- **実マイク、画面 OFF、ロック、電池消費、着信、省電力、再起動後の挙動は未検証**。
-  物理端末（OPPO Reno7 A）での起動は上記「OPPO Reno7 A での確認」を参照。
+- **画面 OFF、ロック、電池消費、着信、省電力、再起動後の挙動は未検証**。
+  物理端末（OPPO Reno7 A）での実マイク確認は下記「OPPO Reno7 A での確認」を参照。
 - エミュレータに Dots / Muse が無いため、Android での対象アプリ起動・音声開始は未検証。
   現行の Android アダプタは launch-only と通知フォールバックのみ。
 
@@ -109,11 +109,25 @@ adb -s emulator-5554 shell pm grant com.tonbiattack.agentwake android.permission
 - 修正版 APK（デバッグ、約 311 MB）を実機へ `adb install -r` した。ユニットテストは 9/9 成功。
 - `debug_route` デバッグフックで、Dots は `com.openai.chatgpt/.MainActivity` が前面に
   来ること、Muse は `com.facebook.aura` の起動に成功することを確認した（L1）。
-  どちらも launch-only で、音声開始は対象画面で手動操作する。
-- **未検証**: 実マイク入力での認識、Dots 画面への遷移、音声開始、画面 OFF・ロック中の
-  待機継続、電池消費、省電力・再起動後の挙動。実機はロック画面のため `WakeService` の
-  開始・停止を再試験できていない。ColorOS の `OplusHansManager` がバックグラウンドの
-  agent-wake をフリーズしたログがあり、画面 OFF 後にサービスが消えた原因は切り分け中。
+- **実マイク入力（2026-12-31）**: 待機中に端末のマイクへ向けて発話し、Dots と Muse の
+  実マイク起動を確認した。どちらも launch-only で、音声開始は対象画面で手動操作する。
+  - Muse: 16:26 に「ハローミューズ」の発話で `com.facebook.aura` の起動を確認。
+  - Dots: 22:41:47 の発話（durationMs=1340、speechMs=520）を Whisper が
+    「ハロードと」と認識し、類似度 0.833 で `dots` に解決、22:41:48 に
+    `com.openai.chatgpt/.MainActivity` が前面に来た。起動後は `Paused`
+    （「Dots を開きました。音声操作はアプリ内で手動で行ってください。」）になった。
+  - 22:41:13 の別の発話は「하로우도 또」と誤認識されてルートなしになった。
+- **照合の修正**: 実機で Whisper が長音を母音かなで書き、末尾に促音が付く
+  「ハロウドッドッ」のような表記を返すケースがあったため、`RecognitionText.comparisonKey`
+  でカタカナをひらがなへ、長音 `ー` を `う` へ畳み込むようにした。`ハロウドッドッ` が
+  `ハロードット` に一致する単体テストを追加し、`testDebugUnitTest` と `assembleDebug` が
+  成功した。この修正は 22:26 にビルドした APK を実機へ入れ直して確認した。
+- **未検証**: 画面 OFF・ロック中の待機継続、電池消費、着信、省電力、再起動後の自動再開。
+  実機はロック画面のため `WakeService` の開始・停止を再試験できていない。ColorOS の
+  `OplusHansManager` がバックグラウンドの agent-wake をフリーズしたログがあり、画面 OFF 後に
+  サービスが消えた原因は切り分け中。再起動後はアプリが自動起動せず、`WakeService` も
+  動いていなかった（手動起動は可能）。Android での Dots 画面への遷移とアプリ内音声開始は
+  未実装。実マイクでの精度・遅延の複数回計測も未実施。
 - デバッグ用の WAV はアプリの `files/` に置いた検証用ファイルで、リポジトリには含めない。
 
 ## ライセンス確認

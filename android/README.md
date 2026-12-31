@@ -1,8 +1,8 @@
 # Android プロトタイプ
 
 Agent Wake の Android 実装（Kotlin / AudioRecord / sherpa-onnx + Whisper tiny multilingual）。
-エミュレータ用の実験実装であり、OPPO Reno7 A（Android 12）で Dots / Muse の起動（L1）を
-確認した。実マイク・画面 OFF・ロック・電池消費は未検証である。
+エミュレータ用の実験実装であり、OPPO Reno7 A（Android 12）で Dots / Muse の実マイク起動（L1）を
+確認した。画面 OFF・ロック・電池消費・再起動後の自動再開は未検証である。
 
 ## 必要なもの
 
@@ -60,6 +60,7 @@ Android 13 以上では通知権限も必要。`pm clear` 後に権限が消え�
 - 発話全体を Whisper tiny multilingual に渡す。2 回目の VAD は使わない（短い日本語の
   呼びかけが途中で切られるのを避けるため）。
 - フレーズ照合は正規化とレーベンシュタイン類似度を使う。日本語は空白を無視し、
+  カタカナ→ひらがな・長音 `ー`→`う` の正規化で Whisper の表記揺れを吸収する。
   英語は先頭語の類似度も確認する。
 - モデルは端末内で推論し、音声を外部へ送信しない。録音を保存しない。
 
@@ -70,18 +71,18 @@ Android 13 以上では通知権限も必要。`pm clear` 後に権限が消え�
 - エミュレータで WAV デバッグ: 日本語 2 フレーズの認識、否定 1 件と英語の否定 3 件の拒否
 - 詳細な結果とコマンドは [docs/verification.md](../docs/verification.md)
 - OPPO Reno7 A（Android 12）で Dots（`com.openai.chatgpt`）と Muse（`com.facebook.aura`）の
-  起動（L1、launch-only）を確認
+  実マイク入力による起動（L1、launch-only）を確認
+- 詳細な結果とコマンドは [docs/verification.md](../docs/verification.md)
 
 ## 未検証・制限
 
-- **実マイク入力での認識は未検証**。WAV デバッグの時間はエンジン初期化を含み、
-  定常状態の遅延ではない。
+- 実マイクでの認識は 1 回の起動確認のみ。複数回の精度・遅延・生活音での誤起動は未計測。
+  WAV デバッグの時間はエンジン初期化を含み、定常状態の遅延ではない。
 - **画面 OFF、ロック、着信、省電力、再起動、電池消費は未検証**。OPPO Reno7 A では
   ロック画面のため `WakeService` の再試験ができず、画面 OFF 後にサービスが消えた原因も
-  未確定（ColorOS のフリーズログはあるが、原因未特定）。
-- Dots / Muse の Android 実アプリでの画面遷移と音声開始は未検証。現行実装は launch-only と
-  通知フォールバックのみ。
-- Android の Dots 画面遷移・音声開始アダプタは未実装。
+  未確定（ColorOS のフリーズログはあるが、原因未特定）。再起動後は自動起動しなかった。
+- Dots / Muse の Android 実アプリでの画面遷移と音声開始は未実装・未検証。現行実装は
+  launch-only と通知フォールバックのみ。
 - リリースビルド、署名、配布サイズの最適化は未実施。
 
 ## ライセンス

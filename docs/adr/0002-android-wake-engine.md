@@ -27,8 +27,9 @@ P0 の Windows 結果は [ADR-0001](0001-windows-wake-and-agent-adapters.md) に
    モデルと AAR は Git に入れず、[build.gradle.kts](../../android/app/build.gradle.kts) の
    `downloadWhisperModels` / `downloadSherpaAar` が SHA-256 を検証して取得する。
 3. **フレーズ照合は正規化 + レーベンシュタイン類似度**を使う。日本語・英語の空白や全角半角を
-   正規化し、CJK を含む比較では空白を無視する。英語フレーズは最初の語が大きく異なる候補を
-   除外し、"Hello, Muse." のような挨拶が "Hey Muse" に誤一致するのを抑える。
+   正規化し、CJK を含む比較では空白を無視する。日本語はカタカナ→ひらがな、長音 `ー`→`う` の
+   正規化も行い、Whisper の表記揺れ（例: 「ハロウドッドッ」）を吸収する。英語フレーズは最初の語が
+   大きく異なる候補を除外し、"Hello, Muse." のような挨拶が "Hey Muse" に誤一致するのを抑える。
 4. 既定の `confidenceThreshold` は **0.65**、`ambiguityMargin` は 0.10。`voice.mode` の既定は
    ルートごとに `launch_only` とし、音声開始アダプタはまだ実装しない。Dots の `auto` という
    設定例は P0 時点の設計であり、現行の Android は自動音声開始を確認していない。
@@ -64,18 +65,26 @@ P0 の合成音声による比較では、Whisper を同じ WAV 80 本（対象�
   - `neg_en_time` → "What time is it?" / ルートなし / 1,076 ms
 - 上記の時間はエンジン初期化を含む WAV デバッグの値であり、常時待ち受けの定常遅延ではない。
 - エミュレータでフォアグラウンドサービス、マイク使用中の通知、開始・停止、タイトルバーの
-  重複表示修正までは確認した。**実マイク、Dots/Muse の実アプリでの音声開始は未検証**である。
-  エミュレータには Dots / Muse がインストールされていない。
+  重複表示修正までは確認した。エミュレータには Dots / Muse がインストールされていない。
 - OPPO Reno7 A（Android 12 / API 31、ColorOS）で、Dots（`com.openai.chatgpt`）と
   Muse（`com.facebook.aura`、versionName 21.0.0.28.138）の起動（L1）を確認した。
   Muse の Android パッケージは当初想定の `com.facebook.muse` ではなく `com.facebook.aura`
-  だったため、既定値と `<queries>` を修正した。音声開始は対象画面での手動操作のみ。
+  だったため、既定値と `<queries>` を修正した。
+- **実マイク入力での起動（2026-12-31）**: 待機中の実機に発話し、Muse は「ハローミューズ」で
+  16:26 に起動、Dots は「ハロードット」で 22:41 に起動した。Dots の認識結果は「ハロードと」、
+  類似度 0.833 で `dots` に解決され、`com.openai.chatgpt/.MainActivity` が前面に来た。
+  どちらも launch-only で、音声開始は対象画面での手動操作のみ。複数回の精度・遅延・生活音での
+  誤起動は未計測。
+- 実機で Whisper が「ハロウドッドッ」のように長音を母音かなで書き、末尾に促音を付ける表記を
+  返すケースがあったため、照合にカタカナ→ひらがな、長音 `ー`→`う` の正規化を追加した。
+  これに伴い照合の単体テストを追加し、`testDebugUnitTest` と `assembleDebug` が成功した。
 - デバッグ APK は約 311 MB。モデルと AAR を同梱しているため、リリース時のサイズ・分割は別途検討する。
 
 ## 未解決の制約
 
 - 物理端末での電池消費、画面 OFF、ロック、着信、省電力設定、再起動後の挙動は未測定。
-  OPPO Reno7 A で画面 OFF 後に `WakeService` が消えた事象の原因は未確定。
+  OPPO Reno7 A で画面 OFF 後に `WakeService` が消えた事象の原因は未確定。再起動後は
+  アプリが自動起動せず `WakeService` も動いていなかった。
 - Dots / Muse の Android アプリ内の Dots 画面への遷移と音声開始は、実機でも未確認。
   現行実装は launch-only と通知フォールバックだけを行う。
 - Whisper tiny の常時待ち受け負荷、VAD の誤分割、実際の生活音での誤起動は未測定。

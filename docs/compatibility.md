@@ -86,10 +86,17 @@ OPPO Reno7 A（`A201OP`、Android 12 / API 31、ColorOS）で実アプリを使�
   `com.facebook.aura/.main.AuraMainActivity`）だった。`Config.kt` の既定値と
   `AndroidManifest.xml` の `<queries>` を修正した。
 - `debug_route dots` で `com.openai.chatgpt/.MainActivity` が前面に来ること、
-  `debug_route muse` で `com.facebook.aura` の起動に成功することを確認した。どちらも
-  起動のみで、音声開始は対象アプリの画面で手動で行う。
-- 画面 OFF・ロック中の待機継続、ColorOS による省電力制御、実マイクでの認識は未検証。
-  OPPO のロック画面で `WakeService` の再試験ができず、サービスが消えた原因も未確定。
+  `debug_route muse` で `com.facebook.aura` の起動に成功することを確認した。
+- **実マイク入力での起動（2026-12-31）**: OPPO Reno7 A で待機中に発話し、Muse は
+  「ハローミューズ」で 16:26 に起動、Dots は「ハロードット」で 22:41 に起動した
+  （Whisper の認識結果「ハロードと」、類似度 0.833、`dots` に解決）。
+  どちらも launch-only で、音声開始は対象アプリの画面で手動で行う。
+- 実機で Whisper が「ハロウドッドッ」のように長音を母音かなで書き、末尾に促音を付ける
+  ケースがあったため、照合時にカタカナ→ひらがな、長音 `ー`→`う` の正規化を追加した。
+- 画面 OFF・ロック中の待機継続、ColorOS による省電力制御、電池消費、着信、再起動後の
+  自動再開は未検証。OPPO のロック画面で `WakeService` の再試験ができず、画面 OFF 後に
+  サービスが消えた原因も未確定。再起動後はアプリが自動起動せず `WakeService` も
+  動いていなかった。
 - Android の `TargetLauncher` は起動と通知フォールバックだけを行い、音声開始コントロールは
   操作しない。検出エンジンの詳細は
   [ADR-0002](adr/0002-android-wake-engine.md) を参照。
@@ -111,5 +118,6 @@ OPPO Reno7 A（`A201OP`、Android 12 / API 31、ColorOS）で実アプリを使�
 - Dots の未ログイン、複数 dot、英語 UI、最小化・別仮想デスクトップでの挙動
 - Muse の `hatch` プロトコルによる新規起動、クイックアクセスからの音声開始
 - Windows の実マイクでの検出精度・生活音での誤起動・実マイクの p95
-- Android の実マイク、Dots / Muse 実アプリの音声開始、画面 OFF・ロック・省電力時の待機継続。実機での起動（L1）は OPPO Reno7 A で確認済み（上記 Android 節）
+- Android の画面 OFF・ロック・省電力時の待機継続、電池消費、着信、再起動後の自動再開。
+  実機での起動（L1）と実マイクでの Dots / Muse 起動は OPPO Reno7 A で確認済み（上記 Android 節）
 - ChatGPT / Muse の自動更新後の UI 互換性

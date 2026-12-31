@@ -146,11 +146,14 @@ class AgentWakeConfigTest {
         val router = WakeRouter(routes)
         val dots = router.resolveText("ハロウドッド", null, 0.65, 0.1)
         assertEquals("dots", dots.route?.id)
+        val dotsWithLongVowel = router.resolveText("ハロウドッドッ", null, 0.65, 0.1)
+        assertEquals("dots", dotsWithLongVowel.route?.id)
         val muse = router.resolveText("ハローミューズ", null, 0.65, 0.1)
         assertEquals("muse", muse.route?.id)
         assertNull(router.resolveText("こんにちは.goo", null, 0.65, 0.1).route)
         assertNull(router.resolveText("Hello, Muse.", null, 0.65, 0.1).route)
         assertTrue(RecognitionText.similarity("ハロウドッド", "ハロードット") >= 0.65)
+        assertTrue(RecognitionText.similarity("ハロウドッドッ", "ハロードット") >= 0.65)
         assertEquals(0.0, RecognitionText.similarity("Hello, Muse.", "Hey Muse"), 0.0001)
     }
 

@@ -22,8 +22,26 @@ object RecognitionText {
      * characters. Latin phrases keep their word boundaries ("hey dot" != "heydot").
      */
     fun comparisonKey(text: String?): String {
-        val normalized = normalize(text)
+        val normalized = foldJapanese(normalize(text))
         return if (normalized.any(::isCjk)) normalized.replace(" ", "") else normalized
+    }
+
+    /**
+     * Whisper sometimes writes a long vowel with a kana instead of the length
+     * mark (e.g. "ハロウドッドッ" for "ハロードット"). Fold katakana to hiragana
+     * and normalize the length mark to keep those variants comparable.
+     */
+    private fun foldJapanese(text: String): String {
+        val folded = StringBuilder(text.length)
+        for (character in text) {
+            val hiragana = if (character in '\u30A1'..'\u30F6') {
+                (character.code - 0x60).toChar()
+            } else {
+                character
+            }
+            folded.append(if (hiragana == 'ー') 'う' else hiragana)
+        }
+        return folded.toString()
     }
 
     private fun isCjk(c: Char): Boolean =
