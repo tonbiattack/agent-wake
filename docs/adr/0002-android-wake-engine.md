@@ -64,14 +64,19 @@ P0 の合成音声による比較では、Whisper を同じ WAV 80 本（対象�
   - `neg_en_time` → "What time is it?" / ルートなし / 1,076 ms
 - 上記の時間はエンジン初期化を含む WAV デバッグの値であり、常時待ち受けの定常遅延ではない。
 - エミュレータでフォアグラウンドサービス、マイク使用中の通知、開始・停止、タイトルバーの
-  重複表示修正までは確認した。**実マイク、物理 Pixel、Dots/Muse の実アプリでの起動・音声開始は
-  未検証**である。エミュレータには Dots / Muse がインストールされていない。
+  重複表示修正までは確認した。**実マイク、Dots/Muse の実アプリでの音声開始は未検証**である。
+  エミュレータには Dots / Muse がインストールされていない。
+- OPPO Reno7 A（Android 12 / API 31、ColorOS）で、Dots（`com.openai.chatgpt`）と
+  Muse（`com.facebook.aura`、versionName 21.0.0.28.138）の起動（L1）を確認した。
+  Muse の Android パッケージは当初想定の `com.facebook.muse` ではなく `com.facebook.aura`
+  だったため、既定値と `<queries>` を修正した。音声開始は対象画面での手動操作のみ。
 - デバッグ APK は約 311 MB。モデルと AAR を同梱しているため、リリース時のサイズ・分割は別途検討する。
 
 ## 未解決の制約
 
 - 物理端末での電池消費、画面 OFF、ロック、着信、省電力設定、再起動後の挙動は未測定。
-- Dots / Muse の Android アプリ内の Dots 画面への遷移と音声開始は、パッケージ未導入のため未検証。
+  OPPO Reno7 A で画面 OFF 後に `WakeService` が消えた事象の原因は未確定。
+- Dots / Muse の Android アプリ内の Dots 画面への遷移と音声開始は、実機でも未確認。
   現行実装は launch-only と通知フォールバックだけを行う。
 - Whisper tiny の常時待ち受け負荷、VAD の誤分割、実際の生活音での誤起動は未測定。
 - リリース配布前に、Whisper モデルの由来・ライセンス表示、sherpa-onnx と ONNX Runtime の

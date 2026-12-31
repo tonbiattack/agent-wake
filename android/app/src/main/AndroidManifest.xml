@@ -10,7 +10,7 @@
     <!-- Android 11+: explicitly declare the apps we may query/launch. -->
     <queries>
         <package android:name="com.openai.chatgpt" />
-        <package android:name="com.facebook.muse" />
+        <package android:name="com.facebook.aura" />
     </queries>
 
     <application

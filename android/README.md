@@ -1,7 +1,8 @@
 # Android プロトタイプ
 
 Agent Wake の Android 実装（Kotlin / AudioRecord / sherpa-onnx + Whisper tiny multilingual）。
-**エミュレータ用の実験実装であり、物理 Pixel での検証は未完了**である。
+エミュレータ用の実験実装であり、OPPO Reno7 A（Android 12）で Dots / Muse の起動（L1）を
+確認した。実マイク・画面 OFF・ロック・電池消費は未検証である。
 
 ## 必要なもの
 
@@ -68,14 +69,18 @@ Android 13 以上では通知権限も必要。`pm clear` 後に権限が消え�
 - エミュレータ（API 36）でフォアグラウンドサービス、マイク使用中の通知、開始・停止
 - エミュレータで WAV デバッグ: 日本語 2 フレーズの認識、否定 1 件と英語の否定 3 件の拒否
 - 詳細な結果とコマンドは [docs/verification.md](../docs/verification.md)
+- OPPO Reno7 A（Android 12）で Dots（`com.openai.chatgpt`）と Muse（`com.facebook.aura`）の
+  起動（L1、launch-only）を確認
 
 ## 未検証・制限
 
-- **物理 Pixel での動作は未検証**。画面 OFF、ロック、着信、省電力、再起動、電池消費は未測定。
 - **実マイク入力での認識は未検証**。WAV デバッグの時間はエンジン初期化を含み、
   定常状態の遅延ではない。
-- エミュレータに Dots / Muse が無いため、対象アプリの起動と音声開始は未検証。
-  現行実装は launch-only と通知フォールバックのみ。
+- **画面 OFF、ロック、着信、省電力、再起動、電池消費は未検証**。OPPO Reno7 A では
+  ロック画面のため `WakeService` の再試験ができず、画面 OFF 後にサービスが消えた原因も
+  未確定（ColorOS のフリーズログはあるが、原因未特定）。
+- Dots / Muse の Android 実アプリでの画面遷移と音声開始は未検証。現行実装は launch-only と
+  通知フォールバックのみ。
 - Android の Dots 画面遷移・音声開始アダプタは未実装。
 - リリースビルド、署名、配布サイズの最適化は未実施。
 

@@ -2,7 +2,7 @@
 
 Wake your AI agents with your voice — a local-first, configurable wake-word launcher for Windows and Android.
 
-> **Status: experimental Windows implementation and Android emulator prototype. No signed release yet.** Unofficial project; not affiliated with OpenAI or Meta. The Windows results use synthesized speech; real-microphone accuracy and latency and Android physical-device behavior remain unverified.
+> **Status: experimental Windows implementation and Android prototype. No signed release yet.** Unofficial project; not affiliated with OpenAI or Meta. The Windows results use synthesized speech; real-microphone accuracy and latency remain unverified. On Android, launch of Dots and Muse was verified on an OPPO Reno7 A; live-microphone, battery, and lock-screen behavior remain unverified.
 
 ## Concept
 
@@ -46,7 +46,7 @@ See [Windows setup and usage](docs/windows.md).
 - Kotlin foreground service with AudioRecord, energy VAD, and Whisper tiny multilingual via sherpa-onnx.
 - Local-only recognition, launch-only target adapters, notification fallback, and explicit stop.
 - 9/9 unit tests pass. Emulator WAV tests recognize the two Japanese phrases and reject the tested negative clips.
-- Physical Pixel, live microphone, battery, lock-screen, and real Dots/Muse apps are unverified.
+- On an OPPO Reno7 A (Android 12), launch of Dots (`com.openai.chatgpt`) and Muse (`com.facebook.aura`, the confirmed Android package) is verified at L1. Live microphone, battery, lock-screen, and in-app voice start are unverified.
 
 See [Android prototype](android/README.md) and [ADR-0002](docs/adr/0002-android-wake-engine.md).
 
@@ -55,7 +55,7 @@ Verification details: [docs/verification.md](docs/verification.md). Third-party 
 ## Roadmap
 
 - Windows: complete real-microphone validation, Dots cold-start verification, and release preparation.
-- Android: validate on a physical Pixel, measure battery and background restrictions, and implement verified target-app launch paths.
+- Android: complete live-microphone validation, measure battery/background restrictions, and verify real Dots/Muse screens and voice start.
 - Launch-only fallback when voice startup is unavailable. Dots-specific support and locked-screen behavior are not guaranteed.
 
 ## Development

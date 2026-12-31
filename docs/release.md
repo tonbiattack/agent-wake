@@ -2,15 +2,16 @@
 
 最終更新: 2026-12-31
 
-**リリース候補はまだ公開していない。** Windows の実マイク検証と Android の物理端末検証が
-未完了であり、以下の完了条件を満たすまで配布可能とは扱わない。
+**リリース候補はまだ公開していない。** Windows の実マイク検証と Android の実マイク・画面 OFF・
+ロック・電池消費の検証が未完了であり、以下の完了条件を満たすまで配布可能とは扱わない。
 
 ## 現在の状態
 
 - Windows: アプリと CLI はビルド・自己完結パブリッシュできる。ユニットテスト 34/34。
   Dots の音声入力開始と Muse の起動を合成 WAV の CLI で確認。実マイクは未検証。
 - Android: デバッグ APK はビルドできる。ユニットテスト 9/9。エミュレータの WAV デバッグで
-  日本語 2 フレーズと否定 WAV を確認。物理端末は未検証。APK は約 311 MB。
+  日本語 2 フレーズと否定 WAV を確認。OPPO Reno7 A（Android 12）で Dots と Muse の起動（L1）を
+  確認した。実マイク・画面 OFF・ロック・電池消費は未検証。APK は約 311 MB。
 - CI: `.github/workflows/ci.yml` に Windows と Android のテスト・ビルド、
   Windows の NuGet 脆弱性チェックを追加した。
 - ライセンス: `LICENSE`、`THIRD_PARTY_NOTICES.md`、`licenses/` を追加した。
@@ -49,8 +50,9 @@ cd android
       誤検出・p95 を記録する（[仕様](spec.md)）。
 - [ ] Windows の Dots 冷起動から音声開始までを通しで確認する。
 - [ ] Windows の設定画面・トレイ・自動起動を実機で確認する。
-- [ ] Android を物理 Pixel で確認する（電池、画面 OFF、ロック、着信、省電力、再起動）。
-- [ ] Android に Dots / Muse を導入し、起動と手動音声開始の導線を確認する。
+- [ ] Android を物理端末で確認する（電池、画面 OFF、ロック、着信、省電力、再起動）。
+      起動（L1）は OPPO Reno7 A で確認済み。残りは未検証。
+- [ ] Android の実マイクと厳しい省電力設定下での待機継続を確認する。
 - [ ] Windows のコード署名、Android のリリース署名と配布サイズを決める。
 - [ ] GitHub Actions の Windows / Android ジョブが成功することを確認する。
 - [ ] 同梱依存のライセンス一覧を最終成果物と照合する。
@@ -58,6 +60,6 @@ cd android
 ## 既知の制約
 
 - Windows の実マイク性能、Dots の冷起動、Muse の音声開始は未検証。
-- Android はエミュレータのみ。Dots / Muse の Android 音声開始は未実装。
+- Android は実機起動を OPPO Reno7 A で確認済みだが、実マイク・画面 OFF・電池消費は未検証。Dots / Muse の Android 音声開始は未実装。
 - Whisper tiny の常時待ち受け負荷と生活音での誤起動は未測定。
 - コード署名、インストーラー、自動更新、リリースノートは未整備。

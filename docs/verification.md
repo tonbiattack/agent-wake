@@ -10,7 +10,7 @@
 - Windows 11 Pro Build 26300、.NET SDK 10.0.405
 - Windows の音声認識: `MS-1041-80-DESK`（ja-JP）のみ。en-US は未導入
 - Android: `emulator-5554`（AVD `muse36`、Android 16 / API 36、x86_64）
-- 物理 Android 端末: なし
+- 物理 Android 端末: OPPO Reno7 A（`A201OP`、Android 12 / API 31、ColorOS、ADB serial `a23fc5bc`）
 - Dots: ChatGPT desktop 26.1218.14179.0（Windows）
 - Muse: 7.19.0.0（Windows）
 
@@ -95,9 +95,26 @@ adb -s emulator-5554 shell pm grant com.tonbiattack.agentwake android.permission
 - フォアグラウンドサービス、マイク使用中の通知、開始・停止はエミュレータで確認した。
 - ステータス表示の重複を修正し、`停止中` / `停止しました。`、`待機中` / `(マイク使用中)` の
   表示になることを確認した。
-- **実マイク、物理 Pixel、画面 OFF、ロック、電池消費、着信、省電力、再起動後の挙動は未検証**。
+- **実マイク、画面 OFF、ロック、電池消費、着信、省電力、再起動後の挙動は未検証**。
+  物理端末（OPPO Reno7 A）での起動は上記「OPPO Reno7 A での確認」を参照。
 - エミュレータに Dots / Muse が無いため、Android での対象アプリ起動・音声開始は未検証。
   現行の Android アダプタは launch-only と通知フォールバックのみ。
+
+### OPPO Reno7 A での確認
+
+- 実機には Dots（`com.openai.chatgpt`）と Muse（`com.facebook.aura`、versionName
+  21.0.0.28.138）がインストールされていた。Muse の Android パッケージはエミュレータで
+  想定していた `com.facebook.muse` ではないため、`Config.kt` の既定値と
+  `AndroidManifest.xml` の `<queries>` を `com.facebook.aura` に修正した。
+- 修正版 APK（デバッグ、約 311 MB）を実機へ `adb install -r` した。ユニットテストは 9/9 成功。
+- `debug_route` デバッグフックで、Dots は `com.openai.chatgpt/.MainActivity` が前面に
+  来ること、Muse は `com.facebook.aura` の起動に成功することを確認した（L1）。
+  どちらも launch-only で、音声開始は対象画面で手動操作する。
+- **未検証**: 実マイク入力での認識、Dots 画面への遷移、音声開始、画面 OFF・ロック中の
+  待機継続、電池消費、省電力・再起動後の挙動。実機はロック画面のため `WakeService` の
+  開始・停止を再試験できていない。ColorOS の `OplusHansManager` がバックグラウンドの
+  agent-wake をフリーズしたログがあり、画面 OFF 後にサービスが消えた原因は切り分け中。
+- デバッグ用の WAV はアプリの `files/` に置いた検証用ファイルで、リポジトリには含めない。
 
 ## ライセンス確認
 

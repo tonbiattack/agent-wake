@@ -73,8 +73,8 @@ object KnownAndroidTargets {
     /** ChatGPT Android app package (Dots lives inside it). Must be verified on a real device. */
     const val DotsPackage = "com.openai.chatgpt"
 
-    /** Muse Android app package. Must be verified on a real device. */
-    const val MusePackage = "com.facebook.muse"
+    /** Muse Android app package (verified on OPPO Reno7 A, 2026-12-31: launcher is .main.AuraMainActivity). */
+    const val MusePackage = "com.facebook.aura"
 }
 
 object ConfigStore {

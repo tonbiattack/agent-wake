@@ -1,7 +1,8 @@
 # agent-wake — 製品・技術仕様 v0.3 (Draft)
 
-> 2026-12-31: Windows 実装と Android エミュレータ用プロトタイプを反映。Windows の実マイク・
-> Android の物理端末での検証は未完了であり、成功したとは扱わない。検証済みの範囲は
+> 2026-12-31: Windows 実装と Android プロトタイプを反映。Windows の実マイクと Android の
+> 実マイク・画面 OFF・ロック・電池消費の検証は未完了であり、成功したとは扱わない。
+> 検証済みの範囲は
 > [検証記録](verification.md) にまとめる。
 > P0 調査（Issue #1）の結果は
 > [P0 実現性調査](research/p0-feasibility.md) と
@@ -189,7 +190,7 @@ Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/00
   合成 WAV の CLI で既存ウィンドウの音声入力開始を確認した。冷起動から音声開始までの通し操作は
   未検証である。公式ディープリンク `codex://dots` は既存ウィンドウを Dots に遷移させなかったため、
   依存しない。Web 版 `https://chatgpt.com/dots` は未検証で、起動用のフォールバックとして扱う。
-  Android は起動のみで、Dots 画面への遷移と音声開始は未実装・未検証（エミュレータにアプリが無い）。
+  Android は起動のみで、Dots 画面への遷移と音声開始は未実装・未検証（OPPO Reno7 A で起動は確認）。
 - Muse: Windows はアプリを起動・フォーカスするが、音声開始は自動化しない（launch-only）。
   WebView2 の画面が UI Automation に露出せず、初回の音声利用同意も必要だった。Android も
   同様に launch-only。公式 API・UIA・同意済みの自動化経路が確認できた場合に限り、別 ADR で
@@ -216,11 +217,12 @@ Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/00
 - 現行実装は Kotlin / AudioRecord、エネルギー VAD、Whisper tiny multilingual（sherpa-onnx）、
   ローカル推論、launch-only の対象アプリ起動、通知フォールバックを持つ。フォアグラウンド
   サービス、開始・停止、マイク使用中の通知はエミュレータで確認した。
-- エミュレータでは Dots / Muse を導入していないため、対象アプリの起動と音声開始は未検証。
+- OPPO Reno7 A（Android 12）で Dots（`com.openai.chatgpt`）と Muse（`com.facebook.aura`）の
+  起動（L1）は確認した。Dots 画面への遷移と音声開始は未実装・未検証。
 - 起動が OS から制限される状況では通知からの遷移にフォールバックし、ロック解除を要求する場合はユーザーが行う。
 - Android バージョン、端末、省電力設定、通話・画面 OFF 時の挙動を比較する。
 - Pixel 系の実機で動作検証後に対応 OS バージョン・電池消費・配布方式を決定する。
-  物理端末は今回の環境に無く、この検証は未実施である。
+  OPPO Reno7 A で起動は確認したが、実マイク・画面 OFF・ロック・電池消費は未検証である。
 
 ## 9. プライバシー / セキュリティ
 
@@ -240,8 +242,9 @@ Windows は C# / .NET 10（Windows Desktop）で実装する（[ADR-0001](adr/00
 > 2026-12-31 の実装時点では Windows 34/34・Android 9/9 のユニットテストが成功し、
 > Windows の合成 WAV CLI で Dots の音声入力開始、Muse の起動を確認した。Android は
 > エミュレータの WAV デバッグで日本語 2 フレーズを認識し、否定 WAV を拒否した。
-> **実マイク、生活音、実マイクの p95、Dots の冷起動、Android の物理端末・実アプリでの
-> 動作は未検証**であり、以下の完了条件を満たしたとはまだ言えない。
+> OPPO Reno7 A で Dots / Muse の起動（L1）を確認した。
+> **実マイク、生活音、実マイクの p95、Dots の冷起動、Android の実マイク・画面 OFF・
+> ロック・電池消費・音声開始は未検証**であり、以下の完了条件を満たしたとはまだ言えない。
 
 - Windows 11 実機で異なる 2 フレーズを認識し、Dots / Muse の正しい画面を開く。
 - 片方ずつ静かな環境で 20 回呼びかけ、各 18 回以上正しく検出、相互誤起動 0 回を目標とする。生活音・無関係な会話を含む 1 時間の誤検出件数も記録する。

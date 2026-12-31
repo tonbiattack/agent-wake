@@ -72,17 +72,27 @@
 | 実装 | Windows の CLI で Muse の起動を確認（合成 WAV、2026-12-31）。音声開始は実装せず、手動のみ |
 | 将来 | 公式 API、UIA で操作可能な音声コントロール、初回同意済みのアダプタが確認できた場合に別 ADR で対応 |
 
-## Android（エミュレータ、2026-12-31）
+## Android（エミュレータと OPPO Reno7 A、2026-12-31）
+
+OPPO Reno7 A（`A201OP`、Android 12 / API 31、ColorOS）で実アプリを使って確認した。
 
 | 対象 | 起動 | 対象画面 | 音声開始 | 確認した最大レベル | 方式 |
 |---|---|---|---|---|---|
-| Dots | 未検証 | 未検証 | 未実装 | **L0** | launch-only（パッケージ名は設定可能） |
-| Muse | 未検証 | 未検証 | 未実装 | **L0** | launch-only（パッケージ名は設定可能） |
+| Dots | 確認済み | 未検証（Dots 画面への遷移は未確認） | 未実装 | **L1** | launch-only（パッケージ `com.openai.chatgpt`） |
+| Muse | 確認済み | 未検証 | 未実装 | **L1** | launch-only（パッケージ `com.facebook.aura`） |
 
-Android エミュレータには Dots / Muse がインストールされていないため、パッケージ起動も
-画面遷移も確認できていない。Android の `TargetLauncher` は起動と通知フォールバックだけを
-行い、音声開始コントロールは操作しない。検出エンジンの詳細は
-[ADR-0002](adr/0002-android-wake-engine.md) を参照。
+- Muse の Android パッケージは、エミュレータで使っていた `com.facebook.muse` ではなく
+  `com.facebook.aura`（versionName 21.0.0.28.138、versionCode 1062601821、ランチャー
+  `com.facebook.aura/.main.AuraMainActivity`）だった。`Config.kt` の既定値と
+  `AndroidManifest.xml` の `<queries>` を修正した。
+- `debug_route dots` で `com.openai.chatgpt/.MainActivity` が前面に来ること、
+  `debug_route muse` で `com.facebook.aura` の起動に成功することを確認した。どちらも
+  起動のみで、音声開始は対象アプリの画面で手動で行う。
+- 画面 OFF・ロック中の待機継続、ColorOS による省電力制御、実マイクでの認識は未検証。
+  OPPO のロック画面で `WakeService` の再試験ができず、サービスが消えた原因も未確定。
+- Android の `TargetLauncher` は起動と通知フォールバックだけを行い、音声開始コントロールは
+  操作しない。検出エンジンの詳細は
+  [ADR-0002](adr/0002-android-wake-engine.md) を参照。
 
 ## テスト上の制約
 
@@ -101,5 +111,5 @@ Android エミュレータには Dots / Muse がインストールされてい�
 - Dots の未ログイン、複数 dot、英語 UI、最小化・別仮想デスクトップでの挙動
 - Muse の `hatch` プロトコルによる新規起動、クイックアクセスからの音声開始
 - Windows の実マイクでの検出精度・生活音での誤起動・実マイクの p95
-- Android の物理端末、実マイク、Dots / Muse 実アプリでの起動と音声開始
+- Android の実マイク、Dots / Muse 実アプリの音声開始、画面 OFF・ロック・省電力時の待機継続。実機での起動（L1）は OPPO Reno7 A で確認済み（上記 Android 節）
 - ChatGPT / Muse の自動更新後の UI 互換性

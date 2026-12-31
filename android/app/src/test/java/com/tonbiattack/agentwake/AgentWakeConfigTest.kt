@@ -22,6 +22,7 @@ class AgentWakeConfigTest {
         assertEquals("ハロードット", roundTrip.routes[0].phrases[0].text)
         assertEquals("ハローミューズ", roundTrip.routes[1].phrases[0].text)
         assertEquals("com.openai.chatgpt", roundTrip.routes[0].target.value)
+        assertEquals("com.facebook.aura", roundTrip.routes[1].target.value)
         assertEquals("launch_only", roundTrip.routes[0].voice.mode)
         assertEquals("launch_only", roundTrip.routes[1].voice.mode)
     }
