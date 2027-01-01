@@ -49,7 +49,7 @@ See [Windows setup and usage](docs/windows.md).
 - On an OPPO Reno7 A (Android 12), live-microphone launch of Dots (`com.openai.chatgpt`) and Muse (`com.facebook.aura`) was verified at L1. The app starts listening when opened and keeps a foreground service. After a reboot on Android 14+, it posts a notification to start listening because a microphone foreground service cannot start from `BOOT_COMPLETED`. Screen-off, lock-screen, battery, and repeated live-microphone measurements remain unverified; in-app voice start is not implemented.
 - **Install:** add `https://github.com/tonbiattack/agent-wake` to Obtainium and install the `arm64-v8a` APK from the `v0.2.0` release. Uninstall any debug build first because its signature differs.
 
-See [Android prototype](android/README.md) and [ADR-0002](docs/adr/0002-android-wake-engine.md).
+See [Android app](android/README.md) and [ADR-0002](docs/adr/0002-android-wake-engine.md).
 
 Verification details: [docs/verification.md](docs/verification.md). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Release preparation and remaining gates: [docs/release.md](docs/release.md).
 

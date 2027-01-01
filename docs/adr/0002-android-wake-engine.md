@@ -53,9 +53,10 @@ P0 の合成音声による比較では、Whisper を同じ WAV 80 本（対象�
 73/80、否定 1 件の誤一致、0.7 で 66/80、誤一致 0 件だった。この評価は VAD を含まない
 オフライン文字起こしであり、実マイクの性能ではない。
 
-## 検証（2026-12-31 時点）
+## 検証（2027-01-01 時点）
 
-- Android ユニットテスト: 9/9 成功（設定の検証、ルーター、VAD 判定、Whisper 用の既定値を含む）。
+- Android ユニットテスト: 11/11 成功（設定の検証、ルーター、VAD 判定、Whisper 用の既定値、
+  再起動時の FGS 開始可否を含む）。
 - エミュレータ（`emulator-5554`、AVD `muse36`、Android 16 / API 36）での WAV デバッグ:
   - `wake-dot.wav` → 「ハロードっと」 / route dots / 1,776 ms
   - `wake-muse.wav` → 「ハローミューズ」 / route muse / 1,043 ms
@@ -65,7 +66,12 @@ P0 の合成音声による比較では、Whisper を同じ WAV 80 本（対象�
   - `neg_en_time` → "What time is it?" / ルートなし / 1,076 ms
 - 上記の時間はエンジン初期化を含む WAV デバッグの値であり、常時待ち受けの定常遅延ではない。
 - エミュレータでフォアグラウンドサービス、マイク使用中の通知、開始・停止、タイトルバーの
-  重複表示修正までは確認した。エミュレータには Dots / Muse がインストールされていない。
+  重複表示修正、アプリ起動時の自動待機開始を確認した。エミュレータには Dots / Muse が
+  インストールされていない。
+- Android 16 エミュレータで再起動すると、`BootReceiver` は
+  `boot start deferred: microphone foreground service is not allowed from BOOT_COMPLETED on API 36`
+  を記録し、マイク FGS を開始せず「待機の開始が必要です」通知を表示した。通知タップで
+  `MainActivity` が開き、`WakeService` が `state=Listening` になった。
 - OPPO Reno7 A（Android 12 / API 31、ColorOS）で、Dots（`com.openai.chatgpt`）と
   Muse（`com.facebook.aura`、versionName 21.0.0.28.138）の起動（L1）を確認した。
   Muse の Android パッケージは当初想定の `com.facebook.muse` ではなく `com.facebook.aura`
@@ -78,13 +84,15 @@ P0 の合成音声による比較では、Whisper を同じ WAV 80 本（対象�
 - 実機で Whisper が「ハロウドッドッ」のように長音を母音かなで書き、末尾に促音を付ける表記を
   返すケースがあったため、照合にカタカナ→ひらがな、長音 `ー`→`う` の正規化を追加した。
   これに伴い照合の単体テストを追加し、`testDebugUnitTest` と `assembleDebug` が成功した。
-- デバッグ APK は約 311 MB。モデルと AAR を同梱しているため、リリース時のサイズ・分割は別途検討する。
+- arm64-v8a のデバッグ APK は約 145 MB、署名済みリリース APK は約 99 MB。モデルと AAR を
+  同梱しているため、今後のサイズ削減は別途検討する。
 
 ## 未解決の制約
 
 - 物理端末での電池消費、画面 OFF、ロック、着信、省電力設定、再起動後の挙動は未測定。
-  OPPO Reno7 A で画面 OFF 後に `WakeService` が消えた事象の原因は未確定。再起動後は
-  アプリが自動起動せず `WakeService` も動いていなかった。
+  OPPO Reno7 A で画面 OFF 後に `WakeService` が消えた事象の原因は未確定。旧実装では
+  再起動後にアプリが自動起動せず `WakeService` も動いていなかった。Android 14 以降向けの
+  通知フォールバックは追加済みだが、OPPO での再起動後の再検証は未実施。
 - Dots / Muse の Android アプリ内の Dots 画面への遷移と音声開始は、実機でも未確認。
   現行実装は launch-only と通知フォールバックだけを行う。
 - Whisper tiny の常時待ち受け負荷、VAD の誤分割、実際の生活音での誤起動は未測定。
