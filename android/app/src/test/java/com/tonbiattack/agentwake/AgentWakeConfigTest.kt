@@ -1,5 +1,7 @@
 package com.tonbiattack.agentwake
 
+import android.content.Intent
+import android.os.Build
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,6 +27,17 @@ class AgentWakeConfigTest {
         assertEquals("com.facebook.aura", roundTrip.routes[1].target.value)
         assertEquals("launch_only", roundTrip.routes[0].voice.mode)
         assertEquals("launch_only", roundTrip.routes[1].voice.mode)
+    }
+
+    @Test
+    fun `default config uses fast wake timing`() {
+        val config = ConfigStore.createDefault()
+        assertEquals(1500, config.listening.cooldownMs)
+        assertEquals(2, config.microphone.speechStartFrames)
+        assertEquals(150, config.microphone.silenceMs)
+        assertEquals(150, config.microphone.minSpeechMs)
+        assertEquals(200, config.microphone.trailingSilenceMs)
+        assertEquals(50, config.microphone.releaseDelayMs)
     }
 
     @Test
@@ -168,6 +181,26 @@ class AgentWakeConfigTest {
         repeat(20) { detector.acceptAudio(quiet) }
         assertNotNull(utterance)
         assertTrue(utterance!!.speechMs >= 200)
+    }
+
+    @Test
+    fun `boot completed defers microphone foreground service on android 14 plus`() {
+        assertTrue(
+            BootStartPolicy.canStartMicrophoneService(Intent.ACTION_BOOT_COMPLETED, Build.VERSION_CODES.TIRAMISU),
+        )
+        assertFalse(
+            BootStartPolicy.canStartMicrophoneService(
+                Intent.ACTION_BOOT_COMPLETED,
+                Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
+            ),
+        )
+        assertFalse(
+            BootStartPolicy.canStartMicrophoneService(Intent.ACTION_BOOT_COMPLETED, 36),
+        )
+        assertTrue(
+            BootStartPolicy.canStartMicrophoneService(Intent.ACTION_MY_PACKAGE_REPLACED, 36),
+        )
+        assertFalse(BootStartPolicy.canStartMicrophoneService("unknown", 36))
     }
 
     private fun pcmOf(durationMs: Int, amplitude: Int): ByteArray {

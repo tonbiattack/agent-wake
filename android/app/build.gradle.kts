@@ -1,5 +1,7 @@
+import java.io.File
 import java.net.URI
 import java.security.MessageDigest
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -118,6 +120,14 @@ dependencies {
     testImplementation("org.json:json:20240303")
 }
 
+val keystorePropertiesFile = File(System.getProperty("user.home"), ".agent-wake/keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.isFile) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+val agentWakeAbi = providers.gradleProperty("agentWakeAbi").orNull
+
 android {
     namespace = "com.tonbiattack.agentwake"
     compileSdk = 36
@@ -126,12 +136,23 @@ android {
         applicationId = "com.tonbiattack.agentwake"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
-            // 実機（arm64-v8a）とエミュレータ（x86_64）だけを同梱する。
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            // 実機（arm64-v8a）とエミュレータ（x86_64）。release は -PagentWakeAbi=arm64-v8a で軽量化できる。
+            abiFilters += (agentWakeAbi?.let { listOf(it) } ?: listOf("arm64-v8a", "x86_64"))
+        }
+    }
+
+    signingConfigs {
+        if (keystorePropertiesFile.isFile) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
         }
     }
 
@@ -142,6 +163,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

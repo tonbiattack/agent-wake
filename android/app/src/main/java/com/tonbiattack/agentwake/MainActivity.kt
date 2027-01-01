@@ -4,8 +4,11 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import android.text.InputType
 import android.view.ViewGroup
 import android.widget.Button
@@ -38,6 +41,7 @@ class MainActivity : Activity() {
             AppConfig()
         }
         configText.setText(ConfigStore.serialize(loaded))
+        autoStartIfConfigured(loaded)
         intent?.getStringExtra(EXTRA_DEBUG_WAV)?.takeIf { it.isNotBlank() }?.let { path ->
             // Developer/testing hook: adb shell am start -n .../.MainActivity --es debug_wav /sdcard/Download/x.wav
             decodeWavFile(path)
@@ -171,6 +175,14 @@ class MainActivity : Activity() {
             text = "マイク権限を確認"
             setOnClickListener { ensureMicrophonePermission() }
         }
+        val batteryButton = Button(this).apply {
+            text = "常駐設定（電池最適化）"
+            setOnClickListener { requestBatteryOptimizationExemption() }
+        }
+        val appSettingsButton = Button(this).apply {
+            text = "アプリ設定を開く"
+            setOnClickListener { openAppSettings() }
+        }
         val routesLabel = TextView(this).apply {
             text = "設定 (config.json)"
             textSize = 18f
@@ -229,6 +241,8 @@ class MainActivity : Activity() {
         root.addView(startButton)
         root.addView(stopButton)
         root.addView(permissionButton)
+        root.addView(batteryButton)
+        root.addView(appSettingsButton)
         root.addView(routesLabel)
         root.addView(configText)
         root.addView(validateButton)
@@ -270,18 +284,63 @@ class MainActivity : Activity() {
         stateText.text = lines.joinToString("\n")
     }
 
-    private fun startWakeService() {
+    private fun startWakeService(manual: Boolean = true) {
+        if (manual) WakePreferences.setUserStopped(this, false)
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQUEST_MIC)
+            if (manual) {
+                requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), REQUEST_MIC)
+            }
             return
         }
-        val intent = Intent(this, WakeService::class.java).apply {
-            action = ServiceControl.ACTION_START
+        try {
+            ServiceControl.start(this)
+        } catch (error: Throwable) {
+            showMessage("待機を開始できません: ${error.message}")
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(intent)
-        } else {
-            startService(intent)
+    }
+
+    /**
+     * On app launch, resume listening if the configuration asks for it and the
+     * user has not pressed Stop. This also covers a boot start blocked by the OS.
+     */
+    private fun autoStartIfConfigured(config: AppConfig) {
+        if (WakeStatusBus.latest.state != WakeState.Stopped) return
+        if (!config.behavior.startListeningOnStartup || !config.listening.enabled) return
+        if (WakePreferences.isUserStopped(this)) return
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
+        startWakeService(manual = false)
+    }
+
+    private fun requestBatteryOptimizationExemption() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        val powerManager = getSystemService(PowerManager::class.java)
+        if (powerManager?.isIgnoringBatteryOptimizations(packageName) == true) {
+            showMessage("電池最適化は解除済みです。")
+            return
+        }
+        try {
+            startActivity(
+                Intent(
+                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:$packageName"),
+                ),
+            )
+        } catch (error: Throwable) {
+            showMessage("電池最適化の設定を開けませんでした。アプリ設定から手動で許可してください。")
+            openAppSettings()
+        }
+    }
+
+    private fun openAppSettings() {
+        try {
+            startActivity(
+                Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:$packageName"),
+                ),
+            )
+        } catch (error: Throwable) {
+            showMessage("アプリ設定を開けませんでした: ${error.message}")
         }
     }
 
