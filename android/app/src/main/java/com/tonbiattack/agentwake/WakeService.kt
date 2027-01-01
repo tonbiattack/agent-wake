@@ -72,10 +72,17 @@ class WakeService : Service() {
                 return START_NOT_STICKY
             }
 
-            ServiceControl.ACTION_RESUME -> resumeListening(manual = true)
-            else -> startListening()
+            ServiceControl.ACTION_RESUME -> {
+                WakePreferences.setUserStopped(this, false)
+                resumeListening(manual = true)
+            }
+
+            else -> {
+                if (intent != null) WakePreferences.setUserStopped(this, false)
+                startListening()
+            }
         }
-        return START_NOT_STICKY
+        return START_STICKY
     }
 
     private fun startListening() {
@@ -90,30 +97,28 @@ class WakeService : Service() {
         }
         if (resumeScheduled) return
         config = runCatching { ConfigStore.loadOrCreateDefault(this) }.getOrElse { error ->
-            publish(WakeState.Error, "設定を読み込めません: ${error.message}")
+            failStart("設定を読み込めません: ${error.message}")
             return
         }
         val errors = ConfigValidator.validate(config)
         if (errors.isNotEmpty()) {
-            publish(WakeState.Error, "設定エラー: " + errors.joinToString(" / "))
+            failStart("設定エラー: " + errors.joinToString(" / "))
             return
         }
         if (!config.listening.enabled) {
-            publish(WakeState.Stopped, "設定で待機が無効になっています。")
+            failStart("設定で待機が無効になっています。")
             return
         }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            publish(WakeState.Error, "マイク権限がありません。アプリを開いて許可してください。")
+            failStart("マイク権限がありません。アプリを開いて許可してください。")
             return
         }
         if (!ensureForeground()) {
-            publish(WakeState.Error, "フォアグラウンドサービスを開始できません。")
             return
         }
         val engineInstance = engine ?: AndroidWakeEngine(this).also { engine = it }
         if (!engineInstance.isAvailable) {
-            publish(
-                WakeState.Error,
+            failStart(
                 "音声認識モデルがありません: " + engineInstance.missingModelFiles().joinToString(", "),
             )
             return
@@ -181,8 +186,19 @@ class WakeService : Service() {
             true
         } catch (error: Throwable) {
             publish(WakeState.Error, "通知を表示できません: ${error.message}")
+            WakeNotifier.showStartRequired(
+                this,
+                "バックグラウンドでは待機を開始できませんでした。Agent Wake を開いて「待機を開始」を押してください。",
+            )
+            stopSelf()
             false
         }
+    }
+
+    /** Publishes a startup error and stops a service that never became foreground. */
+    private fun failStart(message: String) {
+        publish(WakeState.Error, message)
+        stopSelf()
     }
 
     private fun startCapture() {
@@ -229,8 +245,10 @@ class WakeService : Service() {
                 if (config.microphone.releaseDelayMs > 0) {
                     Thread.sleep(config.microphone.releaseDelayMs.toLong())
                 }
+                val recognitionStartedAt = System.nanoTime()
                 val text = engine?.recognizePcm(utterance.pcm) ?: ""
-                android.util.Log.i("AgentWake", "recognized text=$text")
+                val recognitionMs = (System.nanoTime() - recognitionStartedAt) / 1_000_000
+                android.util.Log.i("AgentWake", "recognized text=$text recognitionMs=$recognitionMs")
                 val router = WakeRouter(config.routes)
                 val resolution = router.resolveText(
                     text,
@@ -333,6 +351,7 @@ class WakeService : Service() {
     }
 
     private fun stopSelfFromUser(message: String) {
+        WakePreferences.setUserStopped(this, true)
         stopRequested.set(true)
         listening = false
         pausedForCall = false

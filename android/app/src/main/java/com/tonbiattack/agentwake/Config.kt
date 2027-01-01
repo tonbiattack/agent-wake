@@ -12,7 +12,7 @@ import java.io.File
 data class ListeningConfig(
     val enabled: Boolean = true,
     val device: String = "default",
-    val cooldownMs: Int = 3000,
+    val cooldownMs: Int = 1500,
     val confidenceThreshold: Double = 0.65,
     val ambiguityMargin: Double = 0.10,
     val feedbackSound: Boolean = true,
@@ -21,13 +21,13 @@ data class ListeningConfig(
 data class MicrophoneConfig(
     val frameMs: Int = 20,
     val rmsThreshold: Double = 0.01,
-    val speechStartFrames: Int = 3,
-    val silenceMs: Int = 300,
+    val speechStartFrames: Int = 2,
+    val silenceMs: Int = 150,
     val preRollMs: Int = 200,
-    val minSpeechMs: Int = 200,
+    val minSpeechMs: Int = 150,
     val maxSpeechMs: Int = 8000,
-    val trailingSilenceMs: Int = 300,
-    val releaseDelayMs: Int = 250,
+    val trailingSilenceMs: Int = 200,
+    val releaseDelayMs: Int = 50,
 )
 
 data class PhraseConfig(
@@ -172,7 +172,7 @@ object ConfigStore {
             listening = ListeningConfig(
                 enabled = listening.optBoolean("enabled", true),
                 device = listening.optString("device", "default"),
-                cooldownMs = listening.optInt("cooldownMs", 3000),
+                cooldownMs = listening.optInt("cooldownMs", 1500),
                 confidenceThreshold = listening.optDouble("confidenceThreshold", 0.65),
                 ambiguityMargin = listening.optDouble("ambiguityMargin", 0.10),
                 feedbackSound = listening.optBoolean("feedbackSound", true),
@@ -180,13 +180,13 @@ object ConfigStore {
             microphone = MicrophoneConfig(
                 frameMs = microphone.optInt("frameMs", 20),
                 rmsThreshold = microphone.optDouble("rmsThreshold", 0.01),
-                speechStartFrames = microphone.optInt("speechStartFrames", 3),
-                silenceMs = microphone.optInt("silenceMs", 300),
+                speechStartFrames = microphone.optInt("speechStartFrames", 2),
+                silenceMs = microphone.optInt("silenceMs", 150),
                 preRollMs = microphone.optInt("preRollMs", 200),
-                minSpeechMs = microphone.optInt("minSpeechMs", 200),
+                minSpeechMs = microphone.optInt("minSpeechMs", 150),
                 maxSpeechMs = microphone.optInt("maxSpeechMs", 8000),
-                trailingSilenceMs = microphone.optInt("trailingSilenceMs", 300),
-                releaseDelayMs = microphone.optInt("releaseDelayMs", 250),
+                trailingSilenceMs = microphone.optInt("trailingSilenceMs", 200),
+                releaseDelayMs = microphone.optInt("releaseDelayMs", 50),
             ),
             routes = routes,
             behavior = BehaviorConfig(

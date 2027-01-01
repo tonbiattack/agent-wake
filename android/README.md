@@ -1,8 +1,9 @@
-# Android プロトタイプ
+# Android アプリ（実験版）
 
 Agent Wake の Android 実装（Kotlin / AudioRecord / sherpa-onnx + Whisper tiny multilingual）。
-エミュレータ用の実験実装であり、OPPO Reno7 A（Android 12）で Dots / Muse の実マイク起動（L1）を
-確認した。画面 OFF・ロック・電池消費・再起動後の自動再開は未検証である。
+署名済みの実験版 APK を GitHub Releases で配布する。OPPO Reno7 A（Android 12）で Dots / Muse の
+実マイク起動（L1）を確認した。Android 14 以降は再起動時にマイク用フォアグラウンドサービスを
+自動開始できないため、通知から待機を開始する。画面 OFF・ロック・電池消費は未検証である。
 
 ## 必要なもの
 
@@ -27,7 +28,15 @@ cd android
   （`app/src/main/assets/models/`）
 
 APK は `app/build/outputs/apk/debug/app-debug.apk` に生成される。モデルと AAR を同梱するため
-デバッグ APK は約 311 MB ある。
+arm64-v8a のデバッグ APK は約 145 MB、リリース APK は約 99 MB ある。
+
+## インストール（Obtainium / GitHub Releases）
+
+1. Obtainium に `https://github.com/tonbiattack/agent-wake` を追加する。
+2. `v0.2.0` の `arm64-v8a` APK を選ぶ。
+3. デバッグ版が入っている場合は署名が異なるため、先にアンインストールする。
+
+リリース APK は `app/build/outputs/apk/release/app-release.apk` に生成される。
 
 ## エミュレータへのインストールと起動
 
@@ -66,10 +75,12 @@ Android 13 以上では通知権限も必要。`pm clear` 後に権限が消え�
 
 ## 検証済みの範囲
 
-- Android ユニットテスト 9/9
+- Android ユニットテスト 11/11
 - エミュレータ（API 36）でフォアグラウンドサービス、マイク使用中の通知、開始・停止
 - エミュレータで WAV デバッグ: 日本語 2 フレーズの認識、否定 1 件と英語の否定 3 件の拒否
-- 詳細な結果とコマンドは [docs/verification.md](../docs/verification.md)
+- アプリを開いたときの自動待機開始、および Android 16 の再起動後に表示される
+  「待機の開始が必要です」通知（マイク FGS を BOOT_COMPLETED から開始できないため）
+- 署名済みリリース APK（0.2.0、arm64-v8a、約 99 MB）のビルドと署名検証
 - OPPO Reno7 A（Android 12）で Dots（`com.openai.chatgpt`）と Muse（`com.facebook.aura`）の
   実マイク入力による起動（L1、launch-only）を確認
 - 詳細な結果とコマンドは [docs/verification.md](../docs/verification.md)
@@ -78,12 +89,15 @@ Android 13 以上では通知権限も必要。`pm clear` 後に権限が消え�
 
 - 実マイクでの認識は 1 回の起動確認のみ。複数回の精度・遅延・生活音での誤起動は未計測。
   WAV デバッグの時間はエンジン初期化を含み、定常状態の遅延ではない。
-- **画面 OFF、ロック、着信、省電力、再起動、電池消費は未検証**。OPPO Reno7 A では
+- **画面 OFF、ロック、着信、省電力、電池消費は未検証**。OPPO Reno7 A では
   ロック画面のため `WakeService` の再試験ができず、画面 OFF 後にサービスが消えた原因も
-  未確定（ColorOS のフリーズログはあるが、原因未特定）。再起動後は自動起動しなかった。
+  未確定（ColorOS のフリーズログはあるが、原因未特定）。再起動後の自動待機開始は
+  Android 14 以降 OS がマイク FGS の開始を拒否するため、通知からの手動開始にフォールバックする。
 - Dots / Muse の Android 実アプリでの画面遷移と音声開始は未実装・未検証。現行実装は
   launch-only と通知フォールバックのみ。
-- リリースビルド、署名、配布サイズの最適化は未実施。
+- リリース APK は arm64-v8a のみで、物理端末でのリリース署名版のインストールは未検証。
+  デバッグ版とリリース版は署名が異なるため、デバッグ版を入れている端末では先に
+  アンインストールする。
 
 ## ライセンス
 

@@ -11,6 +11,7 @@ object WakeNotifier {
     const val CHANNEL_ID = "agent_wake_status"
     const val STATUS_ID = 1001
     const val OPEN_TARGET_ID = 1002
+    const val START_REQUIRED_ID = 1003
 
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -97,6 +98,29 @@ object WakeNotifier {
 
     fun cancelStatus(context: Context) {
         context.getSystemService(NotificationManager::class.java)?.cancel(STATUS_ID)
+    }
+
+    fun showStartRequired(context: Context, message: String) {
+        ensureChannel(context)
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        val openPending = PendingIntent.getActivity(
+            context,
+            4,
+            Intent(context, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            },
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val notification = Notification.Builder(context, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+            .setContentTitle("Agent Wake — 待機の開始が必要です")
+            .setContentText(message)
+            .setStyle(Notification.BigTextStyle().bigText(message))
+            .setContentIntent(openPending)
+            .setAutoCancel(true)
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .build()
+        manager.notify(START_REQUIRED_ID, notification)
     }
 
     fun showOpenTarget(context: Context, message: String, target: String, routeId: String? = null) {
